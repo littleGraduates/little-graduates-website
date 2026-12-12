@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: vinodamz/littlegraduates
+  repo: littleGraduates/little-graduates-website
   branch: main
   site_domain: littlegraduates.netlify.app
 

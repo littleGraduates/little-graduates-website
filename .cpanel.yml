@@ -1,6 +1,8 @@
 ---
 deployment:
   tasks:
+    # Keep this existing cPanel checkout on the canonical GitHub URL.
+    - git -C "$HOME/repositories/lgsite" remote set-url origin https://github.com/littleGraduates/little-graduates-website.git
     - if [ -f $HOME/public_html/.htaccess ] && [ ! -f $HOME/wp-htaccess.bak ]; then /bin/cp $HOME/public_html/.htaccess $HOME/wp-htaccess.bak; fi
     - /usr/bin/rsync -av --checksum --no-perms --omit-dir-times --exclude='.git/' --exclude='.github/' --exclude='.gitignore' --exclude='.cpanel.yml' --exclude='.nojekyll' --exclude='api/config.php' ./ $HOME/public_html/ > $HOME/last-lg-deploy.log 2>&1
     # rsync without --delete leaves files removed from the build. Do not add
