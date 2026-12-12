@@ -28,7 +28,7 @@ mtt → Leads automatically. No new database is needed — reuse mtt's.
 
 ## D. cPanel — Git Version Control (same as mtt)
 1. cPanel → **Git™ Version Control** → Create.
-2. Clone URL: `https://github.com/vinodamz/littlegraduates.git`
+2. Clone URL: `https://github.com/littleGraduates/little-graduates-website.git`
 3. **Branch: `deploy`** (not main — that branch holds the pre-built files).
 4. Repository path: anywhere, e.g. `/home/CPANELUSER/repos/littlegraduates`.
 5. After it clones, use **Manage → Pull or Deploy → Deploy HEAD Commit** to publish.
