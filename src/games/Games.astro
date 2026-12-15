@@ -1,0 +1,27 @@
+---
+import './games.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <link rel="icon" type="image/png" href="/media/logo.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Play Slime Studio at Little Graduates. Mix colors, decorate jars, match customer orders and count play coins."/>
+  <link rel="canonical" href={new URL("/games/", Astro.site)}/>
+  <title>Games • Little Graduates</title>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="cloud"></div><div class="cloud small"></div>
+    <div class="awning"></div>
+  </div>
+  <header>
+    <div class="brand"><img src="/media/logo.png" alt=""/>Little Graduates</div>
+    <nav></nav>
+  </header>
+  <main></main>
+  <dialog aria-labelledby="heading"></dialog>
+  <script src="./hub.js"></script>
+</body>
+</html>
