@@ -24,7 +24,7 @@ const shapes = {
     '<path stroke-linecap="round" stroke-width="7" stroke="#ff518c" d="M-11 4l6-12"/><path stroke="#ffdf3b" stroke-width="7" stroke-linecap="round" d="M2 3l9 7"/><circle cy="-10" cx="9" r="4" fill="#50e4d9"/>',
 }
 export const extras = Object.keys(shapes)
-function charm(key, x, y, s = 1, a = 0) {
+export function charm(key, x, y, s = 1, a = 0) {
   return (
     '<g transform="translate(' +
     x +

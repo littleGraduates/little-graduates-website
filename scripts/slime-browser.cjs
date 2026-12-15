@@ -59,7 +59,7 @@ const { chromium } = require('playwright'),
       .locator('#customer')
       .evaluate((node) =>
         Promise.all(
-          node.getAnimations({ subtree: true }).map((a) => a.finished),
+          node.getAnimations().map((a) => a.finished),
         ),
       )
     const i = (await p.innerText('.wish')).includes('Pink') ? 0 : 1

@@ -53,8 +53,12 @@ export function gestures(root, stir) {
     const { source, target, ghost } = held
     const matched =
       ghost && target.contains(document.elementFromPoint(e.clientX, e.clientY))
+    // Some touch browsers omit the compatibility click after a drag.
+    // Handle a stationary touch here and suppress any subsequent native click.
+    const touchTap = e.pointerType === 'touch' && !skipClick
     release()
-    if (matched) source.click()
+    if (touchTap) skipClick = true
+    if (matched || touchTap) source.click()
   })
   on(
     'click',
