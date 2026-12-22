@@ -20,28 +20,21 @@ npm run dev        # local preview at localhost:4321
 npm run build      # production build to dist/
 ```
 
-## One-time setup after cloning
+## Edit content without code
 
-1. **Localize media** (images still point at the old WordPress site):
-   ```bash
-   npm run fetch-media
-   ```
-   This downloads every referenced image into `public/media/` and rewrites content to local paths. Commit the result. Do this BEFORE retiring WordPress.
-2. **Contact form**: create a free key at https://web3forms.com (emails go to info@thelittlegraduates.in) and set it as env var `PUBLIC_WEB3FORMS_KEY` in your host's dashboard.
-3. **CMS**: in `public/admin/config.yml` set `repo: <your-github-username>/littlegraduates`. Staff then edit at `https://thelittlegraduates.in/admin/` (GitHub login; add staff as repo collaborators).
+Staff edit posts, photos, programs, events and site settings at
+https://thelittlegraduates.in/admin/ (GitHub login; add staff as repository
+collaborators). Every save is a commit to `main`, which puts the change live.
 
-## Deploy (Netlify or Vercel)
+## Deploy
 
-1. Push this repo to GitHub.
-2. Import the repo in Netlify/Vercel — framework auto-detected (Astro), build `npm run build`, output `dist/`.
-3. Add the env var `PUBLIC_WEB3FORMS_KEY`.
-4. Add custom domain `thelittlegraduates.in` and update DNS (A/CNAME records shown by the host).
-5. Old WordPress URLs are redirected via `public/_redirects` (Netlify) / `vercel.json` (Vercel) to preserve SEO.
+Pushing to `main` builds the site and publishes it to the school's cPanel hosting:
 
-## Cutover checklist
+1. `.github/workflows/deploy.yml` runs `npm run build` and pushes the result to the `deploy` branch.
+2. The same workflow asks cPanel to pull that branch, and `.cpanel.yml` copies the files into place.
 
-- [ ] `npm run fetch-media` run and committed
-- [ ] Form key configured and tested
-- [ ] Gallery images added via CMS or `src/data/gallery.json`
-- [ ] DNS switched; verify https://thelittlegraduates.in serves the new site
-- [ ] Keep WordPress hosting for ~1 month as fallback, then cancel
+Enquiry forms post to `public/api/inquiry.php`, which passes them to the school
+platform's CRM. Its settings live only on the server, in `api/config.php`.
+First-time hosting setup is in `SETUP-CPANEL.md`.
+
+Old WordPress addresses are redirected in `public/.htaccess`.
