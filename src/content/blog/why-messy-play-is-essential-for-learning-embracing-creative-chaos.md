@@ -91,5 +91,3 @@ Messy play is not just play—it’s a **powerful learning tool** that helps chi
 So, the next time you see a child covered in paint, dirt, or flour, remember: **they’re not just making a mess—they’re making memories, discoveries, and a foundation for lifelong learning.**
 
 Let’s **embrace the mess, celebrate creativity, and watch little minds grow!** 🌟
-
-> ![]()

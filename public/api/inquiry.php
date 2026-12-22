@@ -103,6 +103,7 @@ if ($type === 'tour') {
 // fees / contact -> bot_event.php (lead capture; reply_text discarded -> no WhatsApp).
 $intent = $type === 'fees' ? 'asked_details' : 'interested';
 $parts  = [$type === 'fees' ? 'Website fees enquiry' : 'Website contact form'];
+if ($email !== '') $parts[] = 'Email: ' . $email;
 if ($age !== '') $parts[] = 'Child age: ' . $age;
 if ($msg !== '') $parts[] = $msg;
 
