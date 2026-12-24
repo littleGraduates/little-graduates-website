@@ -1,63 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
+import LeadForm from '../components/LeadForm.astro';
 ---
-<Base title="Fees & Admissions - The Little Graduates" description="See the 2026–27 fee guide for The Little Graduates Montessori preschool & daycare in Kaloor, Kochi. Share a few details and the full fee structure opens right here.">
-  <section class="page-band amber">
-    <div class="container"><span class="kicker amber">Fees &amp; admissions</span><h1>See the 2026–27 fee guide</h1><p class="lead">Share a few quick details and the full fee structure — school fee, optional care plans and joining fees — opens right here on this page.</p></div>
-  </section>
-
-  <section class="section">
-    <div class="container" id="fees-form-wrap" style="max-width:680px;">
-      <form id="lg-form" class="card" style="margin-top:1rem;">
-        <input type="hidden" name="type" value="fees" />
-        <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
-        <label>Parent's name<br/><input required name="name" /></label><br/><br/>
-        <label>Phone / WhatsApp<br/><input required name="phone" type="tel" placeholder="+91 98765 43210" /></label><br/><br/>
-        <label>Email <span class="opt">(optional)</span><br/><input name="email" type="email" /></label><br/><br/>
-        <label>Child's age <span class="opt">(optional)</span><br/><input name="child_age" /></label><br/><br/>
-        <button class="btn btn-pink btn-lg" type="submit" id="lg-submit">Show me the fee guide</button>
-        <p id="lg-msg" style="margin-top:1rem;display:none;"></p>
-      </form>
-      <p class="center" style="margin-top:1.5rem;">Prefer to chat? Message us on <a href={site.whatsapp}>WhatsApp</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+<Base title="Preschool Fees 2026–27 in Kaloor, Kochi | The Little Graduates" description="See the 2026–27 fee guide for The Little Graduates Montessori preschool and daycare in Kaloor, Kochi: school fee, optional care plans and joining fees." contactBar={false}>
+  <section class="page-band amber" data-hide-when-done>
+    <div class="container">
+      <h1>See the <span style="white-space:nowrap;">2026–27</span> fee guide</h1>
+      <p class="lead">Tell us who you are and the full fee structure opens right here on this page.</p>
     </div>
-
-    <div class="container" id="fees-reveal" style="display:none;"></div>
   </section>
-
-  <style>
-    #lg-form input { width: 100%; padding: .7rem .9rem; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; }
-    #lg-form label { font-family: var(--font-head); font-weight: 600; color: var(--indigo); }
-    #lg-form .opt { font-family: var(--font-body); font-weight: 400; color: var(--muted); }
-  </style>
-
-  <script is:inline>
-    const f = document.getElementById('lg-form'), msg = document.getElementById('lg-msg'), btn = document.getElementById('lg-submit');
-    const reveal = document.getElementById('fees-reveal'), formWrap = document.getElementById('fees-form-wrap');
-    f.addEventListener('submit', async (e) => {
-      e.preventDefault(); btn.disabled = true; btn.textContent = 'Opening…';
-      try {
-        const r = await fetch('/api/inquiry.php', { method: 'POST', body: new FormData(f) });
-        const d = await r.json();
-        if (window.gtag && d.ok) gtag('event', 'generate_lead', { form_type: 'fees' });
-        if (d.ok && d.fees_html) {
-          reveal.innerHTML = d.fees_html;
-          reveal.style.display = 'block';
-          formWrap.style.display = 'none';
-          reveal.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (d.ok) {
-          msg.style.display = 'block'; msg.style.color = 'var(--green-dark)';
-          msg.textContent = '✓ Thank you! We’ll share the fee details shortly.'; btn.textContent = 'Sent';
-        } else {
-          msg.style.display = 'block'; msg.style.color = '#c0392b';
-          msg.textContent = d.error || 'Something went wrong. Please WhatsApp us.';
-          btn.disabled = false; btn.textContent = 'Show me the fee guide';
-        }
-      } catch {
-        msg.style.display = 'block'; msg.style.color = '#c0392b';
-        msg.textContent = 'Network error. Please WhatsApp us.';
-        btn.disabled = false; btn.textContent = 'Show me the fee guide';
-      }
-    });
-  </script>
+  <section class="section tight">
+    <div class="container">
+      <div class="form-layout">
+        <div class="form-main"><LeadForm type="fees" /></div>
+        <aside data-hide-when-done>
+          <h2>What the guide covers</h2>
+          <ul class="ticks">
+            <li>The monthly school fee, the same for every Montessori level</li>
+            <li>Optional care plans if you need a longer day</li>
+            <li>One-time fees when your child joins</li>
+          </ul>
+          <p style="margin-top:1.4rem;">Children can join in any month, and fees start from the month they join.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 </Base>
+<style is:global>
+  /* Once the guide opens it takes the full width. */
+  .form-layout:has(aside[hidden]) { grid-template-columns: minmax(0,1fr); }
+</style>

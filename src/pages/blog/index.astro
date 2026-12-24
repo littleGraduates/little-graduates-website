@@ -1,23 +1,30 @@
 ---
-import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).filter(p => !p.data.draft).sort((a,b) => b.data.date - a.data.date);
+import Base from '../../layouts/Base.astro';
+import BlogCards from '../../components/BlogCards.astro';
+import { cover, postDate } from '../../data/posts';
+const [first, ...rest] = (await getCollection('blog')).filter((p) => !p.data.draft).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Blog - The Little Graduates" description="Parenting tips, Montessori insights, and stories from The Little Graduates, Kaloor, Kochi.">
+<Base title="Parenting and Montessori Blog | The Little Graduates, Kochi" description="Parenting tips, Montessori ideas and stories from the classroom at The Little Graduates, Kaloor, Kochi.">
   <section class="page-band">
-    <div class="container"><span class="kicker">Our blog</span><h1>Stories, tips &amp; Montessori insights</h1></div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-3" style="margin-top:0;">
-        {posts.map(p => (
-          <a href={`/blog/${p.id}/`} class="card" style="text-decoration:none;">
-            {p.data.image && <img src={p.data.image} alt="" loading="lazy" style="border-radius:12px; aspect-ratio:16/10; object-fit:cover;" />}
-            <h3 style="margin-top:.75rem;">{p.data.title}</h3>
-            <p class="meta">{p.data.date.toLocaleDateString('en-IN', { year:'numeric', month:'long', day:'numeric' })}</p>
-          </a>
-        ))}
+    <div class="container split">
+      <div>
+        <h1>Stories from the classroom</h1>
+        <p class="lead">Parenting tips, Montessori ideas and what the children have been up to.</p>
       </div>
+      <a class="latest" href={`/blog/${first.id}/`}>
+        <img class="photo" src={cover(first)} alt="" loading="eager" data-sizes="(max-width: 760px) 100vw, 560px" />
+        <h2>{first.data.title}</h2>
+        <p>{postDate(first)}</p>
+      </a>
     </div>
   </section>
+  <section class="section"><div class="container"><BlogCards posts={rest} /></div></section>
 </Base>
+<style>
+  .latest { color: var(--indigo); }
+  .latest img { aspect-ratio: 16/9 !important; }
+  .latest h2 { font-size: 1.6rem; margin: .9rem 0 .2rem; }
+  .latest:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+  .latest p { margin: 0; }
+</style>

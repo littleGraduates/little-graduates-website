@@ -1,6 +1,7 @@
 ---
 title: "Why “Work” Is Actually Play at Little Graduates – And How Montessori Unlocks Real Learning"
 date: 2025-06-06
+image: "/media/gallery/activity-1.webp"
 categories: ["Uncategorized"]
 tags: ["2025 admissions open", "Best playschool", "early childhood education Kochi", "emotional security preschool", "Little Graduates Kaloor", "Montessori Kaloor", "Montessori playschool Kaloor", "Playschool near me", "safe preschool Kaloor"]
 ---

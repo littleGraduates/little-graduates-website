@@ -1,6 +1,7 @@
 ---
-title: "Preparing Your Child for Preschool – Emotionally &amp; Practically"
+title: "Preparing Your Child for Preschool – Emotionally & Practically"
 date: 2025-04-14
+image: "/media/gallery/20260619_114957.jpg"
 categories: ["Uncategorized"]
 ---
 ## How to help your child --

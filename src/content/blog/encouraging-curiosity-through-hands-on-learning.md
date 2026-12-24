@@ -1,6 +1,7 @@
 ---
 title: "Encouraging Curiosity Through Hands-On Learning"
 date: 2025-03-04
+image: "/media/gallery/20260624_115628.jpg"
 categories: ["Uncategorized"]
 ---
 Curiosity is the foundation of learning. When children are given the freedom to explore, touch, and experiment, their natural sense of wonder drives them to ask questions, make discoveries, and develop a lifelong love for learning. Hands-on learning is one of the best ways to nurture curiosity, as it allows children to engage with concepts in a tangible way.

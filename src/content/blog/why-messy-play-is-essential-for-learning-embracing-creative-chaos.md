@@ -1,6 +1,7 @@
 ---
 title: "Why Messy Play is Essential for Learning – Embracing Creative Chaos"
 date: 2025-02-11
+image: "/media/gallery/activity-3.webp"
 categories: ["Uncategorized"]
 ---
 Imagine a child gleefully splashing paint onto a canvas, molding squishy playdough into abstract shapes, or digging into a sandbox with tiny hands covered in dirt. To an adult, it may look like a mess, but in reality, it’s **a masterpiece of learning in action**.

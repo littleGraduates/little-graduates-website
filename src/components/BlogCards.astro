@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { cover, postDate } from '../data/posts';
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props;
+---
+<div class="posts">
+  {posts.map((p) => {
+    const image = cover(p);
+    return (
+      <a href={`/blog/${p.id}/`}>
+        {image ? <img src={image} alt="" data-sizes="(max-width: 700px) 110px, 380px" /> : <span class="blank" aria-hidden="true"><img src="/media/logo.png" alt="" width="72" height="72" data-raw /></span>}
+        <div><h3>{p.data.title}</h3><p>{postDate(p)}</p></div>
+      </a>
+    );
+  })}
+</div>
+<style>
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.8rem 1.4rem; }
+  a { color: var(--indigo); display: block; }
+  a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  a > img, .blank { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); }
+  .blank { display: grid; place-items: center; background: var(--sun-soft); }
+  h3 { margin: .85rem 0 .3rem; font-size: 1.25rem; font-weight: 600; line-height: 1.22; }
+  p { margin: 0; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 1000px) { .posts { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 700px) {
+    .posts { grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
+    a { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 1rem; align-items: center; }
+    a > img, .blank { aspect-ratio: 1; }
+    .blank img { width: 52px; height: 52px; }
+    h3 { margin-top: 0; font-size: 1.1rem; }
+  }
+</style>

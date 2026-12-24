@@ -1,9 +1,10 @@
 ---
 title: "🧸 What is Montessori and How Does It Benefit Your Child?"
 date: 2025-05-23
+image: "/media/gallery/20260625_115025.jpg"
 categories: ["Uncategorized"]
 ---
-# Montessori Simplified: The Little Graduates Way in Kaloor, Kochi
+## Montessori Simplified: The Little Graduates Way in Kaloor, Kochi
 
 Imagine a classroom where your child doesn’t just sit and listen—but explores, touches, experiments, and discovers. That’s the beauty of the **Montessori method**, and it’s at the heart of everything we do at **The Little Graduates Preschool & Playschool in Kaloor, Kochi**.
 

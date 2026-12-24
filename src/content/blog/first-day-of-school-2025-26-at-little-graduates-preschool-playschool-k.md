@@ -1,6 +1,7 @@
 ---
 title: "🎓 First Day of School 2025-26 at Little Graduates Preschool & Playschool, Kaloor"
 date: 2025-06-04
+image: "/media/gallery/room-1.jpg"
 categories: ["Social/Emotional Development"]
 tags: ["2025 admissions open", "afterschool Kaloor", "child-led learning Kaloor", "daycare Kaloor", "daycare Kochi", "early childhood education Kochi", "emotional security preschool", "first day at school", "Kaloor playschool admissions", "Kreedo curriculum", "Little Graduates Kaloor", "Montessori Kaloor", "Montessori playschool Kaloor", "parent tips preschool", "playschool Kaloor", "playschool Kochi", "preschool Kaloor", "preschool Kochi", "safe preschool Kaloor", "settling period preschool"]
 ---

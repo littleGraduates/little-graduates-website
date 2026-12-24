@@ -1,20 +1,40 @@
 ---
-import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BlogCards from '../../components/BlogCards.astro';
+import { breadcrumbs } from '../../data/campus';
+import { cover, postDate, related } from '../../data/posts';
 export async function getStaticPaths() {
-  const posts = (await getCollection('blog')).filter(p => !p.data.draft);
-  return posts.map(p => ({ params: { id: p.id }, props: { post: p } }));
+  const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, more: related(post, posts) } }));
 }
-const { post } = Astro.props;
+const { post, more } = Astro.props;
 const { Content } = await render(post);
+const image = cover(post);
+const path = `/blog/${post.id}/`;
+const category = post.data.categories.find((c) => c !== 'Uncategorized');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.seoDescription ?? post.data.excerpt,
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  image: image && new URL(image, Astro.site).href,
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'The Little Graduates', url: 'https://thelittlegraduates.in' },
+  publisher: { '@type': 'Organization', name: 'The Little Graduates', url: 'https://thelittlegraduates.in' },
+};
 ---
 <Base title={`${post.data.title} - The Little Graduates`} description={post.data.seoDescription ?? post.data.excerpt ?? post.data.title}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Blog', '/blog/'], [post.data.title, path]))} />
+  </Fragment>
   <article class="section">
     <div class="container prose">
-      <p class="kicker">{post.data.categories[0] ?? 'Blog'}</p>
-      <h1>{post.data.title}</h1>
-      <p class="meta" style="margin:.75rem 0 1.5rem;">{post.data.date.toLocaleDateString('en-IN', { year:'numeric', month:'long', day:'numeric' })}</p>
-      {post.data.image && <img src={post.data.image} alt="" style="border-radius:16px;" />}
+      <p class="meta" style="margin-bottom:.6rem;"><a href="/blog/">Blog</a>{category && <> · {category}</>} · {postDate(post)}</p>
+      <h1 class="post-title">{post.data.title}</h1>
+      {post.data.image && <img src={post.data.image} alt="" loading="eager" />}
       {post.data.video && (
         <div style="position:relative;padding-top:56.25%;margin:1.5rem 0;border-radius:16px;overflow:hidden;">
           {/youtube\.com|youtu\.be|vimeo\.com/.test(post.data.video)
@@ -23,26 +43,24 @@ const { Content } = await render(post);
         </div>
       )}
       <Content />
-
-      <aside class="post-cta" aria-label="Visit Little Graduates">
-        <h2>Considering Little Graduates for your child?</h2>
-        <p>We're a joyful <a href="/montessori-preschool-kaloor/">Montessori preschool in Kaloor, Kochi</a> for ages 1.5 to 6. The best way to know us is to see a typical day for yourself.</p>
-        <div class="post-cta-links">
-          <a class="btn btn-pink" href="/book-a-tour/">Book a free school tour</a>
-          <a class="btn btn-outline" href="/admissions/">2026 admissions</a>
-        </div>
-        <p class="post-cta-more">Explore our <a href="/programs/">preschool and care programmes</a>, the <a href="/curriculum/">2026–27 curriculum</a>, our <a href="/fees/">fee structure</a>, or <a href="/daycare-kaloor/">daycare in Kaloor</a>.</p>
-      </aside>
-
-      <p style="margin-top:2.5rem;"><a class="btn btn-outline" href="/blog/">← All posts</a></p>
     </div>
   </article>
-  <style>
-    .post-cta { margin-top: 3rem; padding: 1.8rem 1.8rem 2rem; border-radius: 18px;
-      background: linear-gradient(135deg, #fff5f8, #fff9f0); border: 1px solid rgba(229,68,125,.16); }
-    .post-cta h2 { margin: 0 0 .5rem; font-size: 1.3rem; color: var(--indigo); }
-    .post-cta > p { margin: 0 0 1.1rem; }
-    .post-cta-links { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
-    .post-cta-more { font-size: .95rem; color: var(--indigo); margin: 0 !important; }
-  </style>
+
+  <section class="section tight" style="padding-top:0;">
+    <div class="container">
+      <aside class="banner" aria-label="Visit Little Graduates">
+        <div><h2>Considering us for your child?</h2><p>The best way to know a school is to see an ordinary day there. Visits are free and take about 30 minutes.</p></div>
+        <a class="btn btn-white btn-lg" href="/book-a-tour/">Book a free visit</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="container">
+      <div class="head-row"><h2>Read next</h2><a class="text-link" href="/blog/">All posts</a></div>
+      <BlogCards posts={more} />
+    </div>
+  </section>
 </Base>
+<style>
+  .post-title { font-size: clamp(2.1rem, 4.4vw, 3.1rem); margin-bottom: 1.4rem; }
+</style>

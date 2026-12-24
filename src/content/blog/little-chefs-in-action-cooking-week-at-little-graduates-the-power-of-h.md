@@ -1,5 +1,5 @@
 ---
-title: "Little Chefs in Action: Cooking Week at Little Graduates &amp; The Power of Healthy Home-Cooked Food"
+title: "Little Chefs in Action: Cooking Week at Little Graduates & The Power of Healthy Home-Cooked Food"
 date: 2025-07-04
 categories: ["Uncategorized"]
 tags: ["2025 admissions open", "Best playschool", "child friendly receipes", "child-led learning Kaloor", "Cooking lifeskills", "cooking with toddler", "early childhood education Kochi", "emotional security preschool", "hands on learning", "lifeskills", "Little Graduates Kaloor", "Montessori Kaloor", "Montessori playschool Kaloor", "Playschool near me", "safe preschool Kaloor", "toddlers"]

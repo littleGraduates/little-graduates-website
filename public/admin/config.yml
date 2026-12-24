@@ -79,7 +79,7 @@ collections:
           - { name: logo, label: Logo, widget: image }
           - { name: logoRemote, label: Legacy logo URL, required: false }
           - { name: googleReviews, label: Google reviews label }
-          - { name: enrollYear, label: Enrolment year }
+          - { name: closedDates, label: "Closed days, no visits (YYYY-MM-DD)", widget: list, required: false }
       - name: gallery
         label: Gallery
         file: src/data/gallery.json

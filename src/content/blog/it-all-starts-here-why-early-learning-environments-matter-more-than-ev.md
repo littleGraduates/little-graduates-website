@@ -1,6 +1,7 @@
 ---
 title: "🌱 “It All Starts Here” – Why Early Learning Environments Matter More Than Ever"
 date: 2025-04-25
+image: "/media/gallery/room-3.jpg"
 categories: ["Uncategorized"]
 ---
 As the new academic year draws near, many parents find themselves asking the big question: *Where should my child begin their learning journey?*
