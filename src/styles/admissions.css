@@ -3,10 +3,10 @@
 .admissions-journey .btn-pink { color:#fff; }
 .admissions-journey .btn-outline { color:var(--indigo); }
 .admissions-journey .btn-outline:hover { color:#fff; }
-.admissions-hero { padding:4rem 0 3.5rem; background:#FFFAF0; }
+.admissions-hero { padding:4rem 0 3.5rem; background:var(--sun-soft); }
 .opening-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
 .opening-grid > *, .faq-layout > * { min-width:0; }
-.season-label { font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#136169; margin-bottom:1rem; }
+.season-label { font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:#136169; margin-bottom:.5rem; }
 .opening-copy h1 { font-size:clamp(2.65rem,4.4vw,4.25rem); line-height:1.05; max-width:560px; }
 .opening-copy h1 span { color:#B81F56; }
 .opening-intro { margin:1.3rem 0 .7rem; color:var(--muted); font-size:1.08rem; max-width:500px; }
@@ -18,7 +18,7 @@
 .opening-photo { position:relative; }
 .opening-photo img { width:100%; aspect-ratio:1.03; object-fit:cover; border-radius:100px 24px 24px 24px; }
 .opening-photo figcaption { background:#fff; margin:-3rem 1.4rem 0; position:relative; padding:1.1rem 1.4rem; border-radius:16px; box-shadow:var(--shadow); font-family:var(--font-head); color:var(--indigo); font-size:1.3rem; }
-.opening-photo figcaption span { display:block; font-family:var(--font-body); font-size:.64rem; color:#136169; letter-spacing:.13em; margin-top:.15rem; }
+.opening-photo figcaption span { display:block; font-family:var(--font-body); font-size:.9rem; color:#136169; margin-top:.15rem; }
 .journey-section { padding:4.25rem 0; }
 .section-heading { max-width:660px; margin-bottom:2.1rem; }
 .section-heading h2,.heading-row h2 { margin-bottom:.8rem; }
@@ -46,7 +46,7 @@
 .program-links a { padding:1.6rem 1.3rem; position:relative; border-right:1px solid #dcdde9; }
 .program-links a:first-child { padding-left:0; }
 .program-links a:last-child { border:0; }
-.program-links a:hover { background:#FFFAF0; }
+.program-links a:hover { background:var(--sun-soft); }
 .program-links span { color:#136169; font-size:.85rem; }
 .program-links h3 { font-size:1.7rem; margin-top:.35rem; }
 .program-links .program-arrow { position:absolute; right:1rem; bottom:1.65rem; color:#B81F56; font-size:1.3rem; }
@@ -62,16 +62,13 @@
 .faq-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:4rem; }
 .faq-layout h2 { margin-bottom:1rem; }
 .faq-layout details.faq { border-radius:0; box-shadow:none; border:0; border-bottom:1px solid #dcdde9; padding:1.1rem 0; margin:0; }
-.final-invitation { text-align:center; background:#FFFAF0; padding:4rem 0; }
+.final-invitation { text-align:center; background:var(--sun-soft); padding:4rem 0; }
 .final-invitation h2 { margin-bottom:1rem; }
 .final-invitation p { max-width:580px; margin-inline:auto; }
 .final-invitation .send-note { font-size:.8rem; color:var(--muted); margin-top:1rem; margin-bottom:0; }
-.mobile-admissions-actions { display:none; }
-body:has(.admissions-journey) .site-footer { margin-top:0; }
 @media(max-width:1000px) { .opening-grid { gap:2rem; }.opening-actions .btn { font-size:.95rem; padding:.75rem 1rem; } }
 @media(max-width:760px) {
-.admissions-hero { padding:2rem 0 2.6rem; }.opening-grid { grid-template-columns:1fr; gap:2rem; }.opening-copy h1 { font-size:clamp(2.5rem,8.8vw,3.7rem); max-width:530px; }.opening-intro { margin-top:1rem; font-size:1rem; }.season-label { font-size:.7rem; margin-bottom:.8rem; letter-spacing:.09em; }.opening-photo img { aspect-ratio:1.35; border-radius:60px 18px 18px 18px; }.opening-photo figcaption { font-size:1.1rem; margin:-2.5rem 1rem 0; }.journey-section { padding:3rem 0; }.question-grid { grid-template-columns:1fr; gap:1.5rem; }.question-grid article { padding-top:.8rem; }.heading-row { display:block; }.classroom-grid { gap:.8rem; }.classroom-grid h3 { font-size:1.1rem; }.parent-stories { grid-template-columns:1fr; gap:1.8rem; margin-top:2.2rem; padding-top:2rem; }.stories-heading h2 br { display:none; }.program-links { grid-template-columns:1fr 1fr; }.program-links a { border-bottom:1px solid #dcdde9; }.program-links a:first-child { padding-left:1.3rem; }.program-links a:nth-child(2) { border-right:0; }.program-links a:nth-child(3),.program-links a:nth-child(4) { border-bottom:0; }.visit-panel { grid-template-columns:1fr; gap:2rem; padding:2rem 1.5rem; width:calc(100% - 3rem); }.visit-details { padding-left:0; border-left:0; padding-top:1.5rem; border-top:1px solid #a9cfd2; }.faq-layout { grid-template-columns:1fr; gap:1rem; }.faq-layout h2 br { display:none; }.final-invitation { padding:3rem 0; }
-.mobile-admissions-actions { display:flex; position:sticky; bottom:0; z-index:30; background:#fff; padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom)); gap:.6rem; border-top:1px solid #dcdde9; box-shadow:0 -3px 16px #2b2f770b; }.mobile-admissions-actions a { font-size:.9rem; font-weight:800; display:flex; align-items:center; justify-content:center; min-height:44px; padding:.6rem .7rem; border-radius:10px; }.mobile-admissions-actions a:first-child { flex:1; background:#B81F56; color:#fff; }.mobile-admissions-actions a:last-child { color:var(--indigo); border:1px solid #dcdde9; }
+.admissions-hero { padding:2rem 0 2.6rem; }.opening-grid { grid-template-columns:1fr; gap:2rem; }.opening-copy h1 { font-size:clamp(2.5rem,8.8vw,3.7rem); max-width:530px; }.opening-intro { margin-top:1rem; font-size:1rem; }.opening-photo img { aspect-ratio:1.35; border-radius:60px 18px 18px 18px; }.opening-photo figcaption { font-size:1.1rem; margin:-2.5rem 1rem 0; }.journey-section { padding:3rem 0; }.question-grid { grid-template-columns:1fr; gap:1.5rem; }.question-grid article { padding-top:.8rem; }.heading-row { display:block; }.classroom-grid { gap:.8rem; }.classroom-grid h3 { font-size:1.1rem; }.parent-stories { grid-template-columns:1fr; gap:1.8rem; margin-top:2.2rem; padding-top:2rem; }.program-links { grid-template-columns:1fr 1fr; }.program-links a { border-bottom:1px solid #dcdde9; }.program-links a:first-child { padding-left:1.3rem; }.program-links a:nth-child(2) { border-right:0; }.program-links a:nth-child(3),.program-links a:nth-child(4) { border-bottom:0; }.visit-panel { grid-template-columns:1fr; gap:2rem; padding:2rem 1.5rem; width:calc(100% - 3rem); }.visit-details { padding-left:0; border-left:0; padding-top:1.5rem; border-top:1px solid #a9cfd2; }.faq-layout { grid-template-columns:1fr; gap:1rem; }.final-invitation { padding:3rem 0; }
 }
 @media(max-width:480px) { .classroom-grid { grid-template-columns:1fr; gap:1.8rem; }.classroom-grid img { aspect-ratio:1.15; object-position:center 40%; }.classroom-grid h3 { font-size:1.35rem; }.opening-actions { flex-direction:column; }.opening-actions .btn { justify-content:center; min-height:48px; }.opening-links { justify-content:center; font-size:.82rem; }.age-note { margin-bottom:1rem; }.opening-copy h1 { font-size:2.65rem; }.opening-intro { line-height:1.6; }.admissions-hero .container { padding-inline:1.25rem; } }
 @media(max-width:480px) {

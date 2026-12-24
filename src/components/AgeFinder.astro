@@ -1,0 +1,93 @@
+---
+// "Which class fits my child?" Works from the age bands on the programme pages.
+import '../styles/forms.css';
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const thisYear = new Date().getFullYear();
+const years = Array.from({ length: 12 }, (_, i) => thisYear - i);
+---
+<form class="finder" id="age-finder">
+  <h2>Which class fits your child?</h2>
+  <p>Choose the month your child was born.</p>
+  <div class="fields">
+    <label>Month<select name="month" id="born-month"><option value="">Month</option>{months.map((m, i) => <option value={i}>{m}</option>)}</select></label>
+    <label>Year<select name="year" id="born-year"><option value="">Year</option>{years.map((y) => <option value={y}>{y}</option>)}</select></label>
+  </div>
+  <div class="result" aria-live="polite" id="age-result"><p class="hint">We’ll show the class for their age today.</p></div>
+</form>
+
+<script>
+  const bands = [
+    { from: 18, to: 36, id: 'playgroup', name: 'Playgroup' },
+    { from: 36, to: 48, id: 'nursery', name: 'Nursery' },
+    { from: 48, to: 60, id: 'lkg', name: 'LKG' },
+    { from: 60, to: 72, id: 'ukg', name: 'UKG' },
+  ];
+  const form = document.querySelector<HTMLFormElement>('#age-finder');
+  const out = document.querySelector<HTMLElement>('#age-result');
+
+  const el = (tag: string, text: string, props: Record<string, string> = {}) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
+    return node;
+  };
+  const ageText = (months: number) => {
+    const y = Math.floor(months / 12), m = months % 12;
+    const parts = [];
+    if (y) parts.push(`${y} year${y > 1 ? 's' : ''}`);
+    if (m || !y) parts.push(`${m} month${m === 1 ? '' : 's'}`);
+    return parts.join(' ');
+  };
+  const links = (...items: [string, string, string][]) => {
+    const row = el('p', '', { class: 'links' });
+    for (const [text, href, cls] of items) row.append(el('a', text, { href, class: cls }));
+    return row;
+  };
+
+  form?.addEventListener('submit', (e) => e.preventDefault());
+  form?.addEventListener('change', () => {
+    const data = new FormData(form);
+    if (!out || data.get('month') === '' || data.get('year') === '') return;
+    const born = { m: Number(data.get('month')), y: Number(data.get('year')) };
+    const now = new Date();
+    const age = (now.getFullYear() - born.y) * 12 + now.getMonth() - born.m;
+    const band = bands.find((b) => age >= b.from && age < b.to);
+
+    if (age < 0) {
+      out.replaceChildren(el('p', 'That month hasn’t come yet. Please check the year.'));
+    } else if (band) {
+      out.replaceChildren(
+        el('p', band.name, { class: 'match' }),
+        el('p', `Your child is about ${ageText(age)} old. Our teachers will confirm the best starting point with you.`),
+        links([`See ${band.name}`, `/programs/${band.id}/`, 'text-link'], ['Book a visit', `/book-a-tour/?programme=${band.id}`, 'text-link']),
+      );
+    } else if (age < 18) {
+      const start = new Date(born.y, born.m + 18, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      out.replaceChildren(
+        el('p', `Playgroup from ${start}`, { class: 'match' }),
+        el('p', 'Playgroup starts at 1.5 years. You’re welcome to visit before then.'),
+        links(['See Playgroup', '/programs/playgroup/', 'text-link'], ['Book a visit', '/book-a-tour/?programme=playgroup', 'text-link']),
+      );
+    } else if (age <= 120) {
+      out.replaceChildren(
+        el('p', 'Afterschool care or daycare', { class: 'match' }),
+        el('p', 'Our preschool classes go up to age 6. Daycare and afterschool care are open to children aged 3 to 10.'),
+        links(['See afterschool care', '/programs/afterschool/', 'text-link'], ['See daycare', '/daycare-kaloor/', 'text-link']),
+      );
+    } else {
+      out.replaceChildren(el('p', 'Our programmes are for children up to age 10.'));
+    }
+    window.gtag?.('event', 'age_finder_used', { result: band?.id ?? 'other' });
+  });
+</script>
+
+<style is:global>
+  .finder { background: #fff; border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.2rem); }
+  .finder h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: .35rem; }
+  .finder p { margin: 0; }
+  .finder .fields { display: grid; grid-template-columns: 1.4fr 1fr; gap: .8rem; margin: 1.1rem 0; }
+  .finder .result { background: var(--sky-soft); border-radius: var(--radius); padding: 1.1rem 1.3rem; min-height: 9.4rem; display: flex; flex-direction: column; justify-content: center; gap: .35rem; }
+  .finder .hint { color: var(--muted); }
+  .finder .match { font-family: var(--font-head); font-weight: 700; font-size: 1.55rem; line-height: 1.15; color: var(--indigo); }
+  .finder .links { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin-top: .3rem; }
+</style>

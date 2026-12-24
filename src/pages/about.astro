@@ -1,53 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
+import VisitPanel from '../components/VisitPanel.astro';
+
+const teaching = [
+  ['We start from the child', 'Teachers build on what children already know, by closely observing their interests, having meaningful one-on-one conversations, and gently inviting them to explore deeper.'],
+  ['Discipline is guidance', 'We don’t allow corporal punishment of any kind. We help children understand boundaries with empathy, respect and gentle redirection.'],
+  ['The room does some of the teaching', 'A calm, beautiful, accessible space encourages independence, focus and exploration. When the space is respectful and nurturing, children thrive.'],
+];
 ---
-<Base title="About Us - The Little Graduates" description="A warm, joyful Montessori preschool in the heart of Kaloor, Kochi — for children aged 1.5 to 6.">
+<Base title="About Our Montessori Preschool in Kaloor | The Little Graduates" description="A Montessori preschool in Kaloor, Kochi for children aged 1.5 to 6. How we teach, who founded the school, and what we believe about the early years.">
   <section class="page-band amber">
-    <div class="blob" style="background:var(--orange-soft);left:-60px;top:-20px;"></div>
-    <div class="container"><span class="kicker amber">About us</span><h1>A warm start. A joyful future.</h1><p class="lead">A warm, joyful preschool in the heart of Kaloor, Kochi — for children aged 1.5 to 6.</p></div>
-  </section>
-  <section class="section">
-    <div class="container prose">
-      <p style="margin-top:1.5rem;">A warm, joyful preschool in the heart of Kaloor, Kochi — for children aged 1.5 to 6. We believe the early years shape everything that comes next. Our 6T Curriculum blends Montessori principles, play-based learning, and hands-on skill building — so every child grows in confidence, curiosity, and kindness.</p>
-      <p>With experienced teachers, modern facilities, and a strong focus on emotional and social development, your child won't just learn here. They'll feel at home.</p>
-
-      <h2>Beyond Montessori — children learn by doing</h2>
-      <p>We go beyond traditional Montessori with daily hands-on sessions, STEM, art, storytelling, and real-world exploration. With authentic, child-sized Montessori materials, a NEP 2020 &amp; NCF-aligned approach, and child-led play, every day builds a confident, lifelong learner.</p>
-
-      <h2>How we teach</h2>
-      <h3>Image of the child</h3>
-      <p>Teachers build on what children already know — by closely observing their interests, having meaningful one-on-one conversations, and gently inviting them to explore deeper.</p>
-      <h3>Positive discipline</h3>
-      <p>Discipline comes from guidance, not punishment. We don't allow corporal punishment of any kind. Instead, we help children understand boundaries with empathy, respect, and gentle redirection.</p>
-      <h3>Environment matters</h3>
-      <p>A thoughtfully prepared space — calm, beautiful, accessible — encourages independence, focus, and exploration. When the space is respectful and nurturing, children thrive.</p>
-
-      <h2>Meet Remya — Founder &amp; Director</h2>
-      <blockquote>"After 12 years as a Senior Project Manager in IT, I followed my passion for early childhood education — to create a nurturing space in Kochi where children learn through love, play, and curiosity."</blockquote>
-
-      <h2>Recognition</h2>
-      <div style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin:.5rem 0 0;">
-        <a href="https://eca-aper.org/memberships/our-members/" target="_blank" rel="noopener" aria-label="Proud institute member of the Early Childhood Association (ECA)">
-          <picture>
-            <source srcset="/media/eca-member.webp" type="image/webp" />
-            <img src="/media/eca-member.png" width="120" height="120" loading="lazy" alt="Proud institute member of the Early Childhood Association (ECA)" style="display:block;" />
-          </picture>
-        </a>
-        <span style="max-width:380px;"><strong>Proud institute member</strong> of the <a href="https://eca-aper.org/memberships/our-members/" target="_blank" rel="noopener">Early Childhood Association (ECA)</a> — India's leading body for quality early-childhood education.</span>
+    <div class="container split">
+      <div>
+        <h1>A warm start, a joyful future</h1>
+        <p class="lead">We’re a preschool in the heart of Kaloor, Kochi, for children aged 1.5 to 6. We believe the early years shape everything that comes next.</p>
       </div>
+      <img class="photo" src="/media/hero/campus.jpg" alt="Children’s hands meeting in a circle around a drawing of the Earth" loading="eager" data-sizes="(max-width: 760px) 100vw, 560px" />
+    </div>
+  </section>
 
-      <h2>Read more</h2>
-      <p>Take a closer look at our pedagogy and programmes at your own pace.</p>
-      <p style="display:flex;gap:.7rem;flex-wrap:wrap;">
-        <a class="btn btn-pink" href="/files/lg-prospectus.pdf" target="_blank" rel="noopener">📄 Prospectus (PDF)</a>
-        <a class="btn btn-outline" href="/files/lg-parent-guide.pdf" target="_blank" rel="noopener">📘 Parent guide (PDF)</a>
-      </p>
-
-      <div class="banner" style="margin-top:2.5rem;">
-        <div><h2>Come see for yourself</h2><p>Free 30-minute campus tour — any day that works for you.</p></div>
-        <a class="btn btn-white" href="/book-a-tour/">Book a tour →</a>
+  <section class="section">
+    <div class="container split">
+      <img class="photo" src="/media/gallery/20260619_114828.jpg" alt="Children working on floor mats in the Montessori classroom" data-sizes="(max-width: 760px) 100vw, 560px" style="aspect-ratio:4/3;" />
+      <div>
+        <h2>Children learn by doing</h2>
+        <p style="margin-top:.8rem;">Our 6T Curriculum blends Montessori principles, play-based learning and hands-on skill building, so every child grows in confidence, curiosity and kindness.</p>
+        <p>We go beyond traditional Montessori with daily hands-on sessions, STEM, art, storytelling and real-world exploration, using authentic, child-sized materials and a NEP 2020 &amp; NCF-aligned approach.</p>
+        <a class="text-link" href="/curriculum/">See the curriculum</a>
       </div>
     </div>
   </section>
+
+  <section class="section skyish">
+    <div class="container">
+      <h2>How we teach</h2>
+      <div class="teaching">{teaching.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container founder">
+      <h2>Meet Remya, Founder &amp; Director</h2>
+      <blockquote>After 12 years as a Senior Project Manager in IT, I followed my passion for early childhood education, to create a nurturing space in Kochi where children learn through love, play, and curiosity.</blockquote>
+    </div>
+  </section>
+
+  <section class="section tight soft">
+    <div class="container recognition">
+      <picture>
+        <source srcset="/media/eca-member.webp" type="image/webp" />
+        <img src="/media/eca-member.png" width="110" height="110" loading="lazy" alt="Early Childhood Association institute member badge" data-raw />
+      </picture>
+      <p><strong>Proud institute member</strong> of the <a class="text-link" href="https://eca-aper.org/memberships/our-members/" target="_blank" rel="noopener">Early Childhood Association (ECA)</a>, India’s leading body for quality early-childhood education.</p>
+      <div class="btn-row">
+        <a class="btn btn-outline" href="/files/lg-prospectus.pdf" target="_blank" rel="noopener">Prospectus (PDF)</a>
+        <a class="btn btn-outline" href="/files/lg-parent-guide.pdf" target="_blank" rel="noopener">Parent guide (PDF)</a>
+      </div>
+    </div>
+  </section>
+  <VisitPanel title="Come and see for yourself" />
 </Base>
+<style>
+  .teaching { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.5rem; margin-top: 1.6rem; }
+  .teaching h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+  .teaching p { margin: 0; }
+  .founder { max-width: 960px; }
+  .founder h2 { font-size: 1.5rem; margin-bottom: .8rem; }
+  .founder blockquote { font-family: var(--font-head); font-weight: 500; font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.28; color: var(--indigo); text-wrap: pretty; }
+  .recognition { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .recognition p { flex: 1 1 280px; margin: 0; }
+  @media (max-width: 860px) { .teaching { grid-template-columns: minmax(0,1fr); gap: 1.5rem; } }
+</style>

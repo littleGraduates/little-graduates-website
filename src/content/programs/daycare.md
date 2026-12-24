@@ -1,7 +1,7 @@
 ---
 ages: "3 to 10 years"
 order: 5
-title: "Daycare Program"
+title: "Daycare"
 date: 2025-04-17
 excerpt: "A calm, loving daycare space where children feel at home — with structured routines, emotional support, and plenty of time for rest, play, and connection. Flexible daily and weekly packages available to suit your family’s schedule.
 

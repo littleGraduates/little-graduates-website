@@ -1,0 +1,81 @@
+---
+// The three enquiry forms. All post to /api/inquiry.php, which passes them to the CRM.
+import '../styles/forms.css';
+import site from '../data/site.json';
+import { tourOptions } from '../data/programmes';
+interface Props { type: 'tour' | 'fees' | 'contact' }
+const { type } = Astro.props;
+// Same slots as the CRM's booking page (school-platform crm/book_visit.php).
+const slots = ['10:00', '10:30', '11:00', '11:30', '12:00', '15:30', '16:00', '16:30', '17:00'];
+const slotLabel = (s: string) => {
+  const [h, m] = s.split(':').map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+};
+const ages = ['Under 1.5 years', '1.5 to 3 years', '3 to 4 years', '4 to 5 years', '5 to 6 years', '6 to 10 years'];
+const button = { tour: 'Book my visit', fees: 'Show me the fee guide', contact: 'Send message' }[type];
+---
+<form class="lead-form" data-lead-form={type} data-button={button} novalidate>
+  <input type="hidden" name="type" value={type} />
+  <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  {type === 'tour' && (
+    <>
+      <fieldset>
+        <legend id="day-label">Which day suits you?</legend>
+        <div class="chips" data-days></div>
+        <label style="margin-top:.9rem;" for="visit-date">Or pick another date
+          <input id="visit-date" type="date" name="visit_date" required />
+        </label>
+        <span class="field-error" data-error-for="visit_date"></span>
+      </fieldset>
+      <fieldset>
+        <legend>What time?</legend>
+        <div class="chips">
+          {slots.map((s) => <label><input type="radio" name="visit_slot" value={s} required /><span>{slotLabel(s)}</span></label>)}
+        </div>
+        <span class="field-error" data-error-for="visit_slot"></span>
+      </fieldset>
+    </>
+  )}
+
+  <div class="pair">
+    <label>Your name
+      <input name="name" autocomplete="name" required />
+      <span class="field-error" data-error-for="name"></span>
+    </label>
+    <label>Phone or WhatsApp
+      <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required />
+      <span class="field-error" data-error-for="phone"></span>
+    </label>
+  </div>
+
+  {type === 'tour' && (
+    <div class="pair">
+      <label>Child’s name <span class="opt">(optional)</span><input name="child_name" autocomplete="off" /></label>
+      <label>Programme
+        <select name="programme">
+          <option value="">Not sure yet</option>
+          {Object.entries(tourOptions).map(([id, value]) => <option value={value} data-id={id}>{value}</option>)}
+        </select>
+      </label>
+    </div>
+  )}
+  {type === 'fees' && (
+    <div class="pair">
+      <label>Child’s age <span class="opt">(optional)</span>
+        <select name="child_age"><option value="">Choose an age</option>{ages.map((a) => <option>{a}</option>)}</select>
+      </label>
+      <label>Email <span class="opt">(optional)</span><input name="email" type="email" autocomplete="email" /></label>
+    </div>
+  )}
+  {type === 'contact' && <label>Message <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>}
+
+  <p class="form-error" role="alert"></p>
+  <div><button class="btn btn-pink btn-lg" type="submit">{button}</button></div>
+  <p class="small">
+    {type === 'tour' && 'We’ll confirm on WhatsApp. '}{type === 'contact' && 'We reply within one business day. '}
+    Prefer to talk? <a href={site.whatsapp}>WhatsApp us</a> or call <a href={site.phoneHref}>{site.phone}</a>.
+  </p>
+</form>
+<div data-lead-done={type} tabindex="-1" hidden></div>
+<script>import '../scripts/lead-form';</script>

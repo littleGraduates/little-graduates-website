@@ -1,6 +1,7 @@
 ---
 title: "More Than Just First Words: The Deep Roots of Learning at Little Graduates"
 date: 2025-06-20
+image: "/media/gallery/20260624_114944.jpg"
 categories: ["Montessori", "Social/Emotional Development"]
 tags: ["2025 admissions open", "Best playschool", "child-led learning Kaloor", "early childhood education Kochi", "emotional security preschool", "Little Graduates Kaloor", "Montessori Kaloor", "Montessori playschool Kaloor", "Playschool near me", "safe preschool Kaloor"]
 ---

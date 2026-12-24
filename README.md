@@ -9,6 +9,9 @@ Static site built with [Astro](https://astro.build). All content lives in this r
 - `src/content/events/` — events
 - `src/data/site.json` — phone, address, WhatsApp, logo and other site settings
 - `src/data/gallery.json` — gallery images
+- `src/data/curriculum.ts` — what children learn at each level (curriculum and programme pages)
+- `src/components/LeadForm.astro` — the visit, fees and contact forms, with their script in `src/scripts/lead-form.ts`
+- `src/integrations/responsive-images.mjs` — makes small WebP copies of every `/media/` photo at build time
 - `src/pages/` — page templates (home, about, contact, book-a-tour, …)
 - `public/admin/` — Sveltia CMS so non-technical staff can edit content in a browser
 
@@ -25,6 +28,10 @@ npm run build      # production build to dist/
 Staff edit posts, photos, programs, events and site settings at
 https://thelittlegraduates.in/admin/ (GitHub login; add staff as repository
 collaborators). Every save is a commit to `main`, which puts the change live.
+
+Photos can be uploaded at full size; the build shrinks them for phones.
+To stop visits being booked on a holiday, add the date under Site info, "Closed days".
+Sundays, and Saturdays after 4:30 pm, are always closed.
 
 ## Deploy
 

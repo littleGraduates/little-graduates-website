@@ -1,84 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
+import VisitPanel from '../components/VisitPanel.astro';
+import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 
 const steps = [
-  ['📅', 'Book a free tour', 'Pick any day and time that suits you. No forms, no pressure — just come see us.', 'Book a tour', '/book-a-tour/'],
-  ['🏫', 'Visit & meet us', 'Watch a real Montessori morning, meet the teachers, and ask anything. You\'ll feel the difference in minutes.', 'See our programmes', '/programs/'],
-  ['🎒', 'Reserve your spot', 'Love what you see? Complete a simple admission and your child can start any month — fees begin from the joining month.', 'See the fee guide', '/fees/'],
+  ['Book a free visit', 'Pick a day and time that suits you. It takes about 30 minutes.', 'Choose a time', '/book-a-tour/'],
+  ['Visit and meet us', 'See the classrooms, meet the teachers and ask us anything.', 'Look at the programs', '/programs/'],
+  ['Reserve your spot', 'Complete a simple admission. Your child can start in any month.', 'See the fee guide', '/fees/'],
 ];
 const why = [
-  ['Open all year', 'Rolling admissions — join any month. In the Montessori way, learning never takes a long break.'],
-  ['Pay from joining month', 'No paying for time you don\'t use. Your fees start the month your child joins.'],
-  ['Every Montessori level', 'Playgroup, Nursery, LKG and UKG (Levels 0–3), plus daycare and afterschool for longer days.'],
-  ['Small, caring classes', 'A 1:12 ratio means every child is seen, heard and gently guided from day one.'],
+  ['Join in any month', 'Admissions are rolling, and learning carries on all year without a long break.'],
+  ['Pay from your joining month', 'Your fees start the month your child joins, not before.'],
+  ['Every Montessori level', 'Playgroup, Nursery, LKG and UKG, plus daycare and afterschool care for longer days.'],
+  ['Small classes', 'A 1:12 ratio, so every child is seen, heard and gently guided.'],
 ];
 ---
 <Base
-  title="Admissions 2026 — How to Join | The Little Graduates"
-  description="Admissions are open all year at The Little Graduates, Kaloor, Kochi. Three simple steps: book a free tour, visit us, and reserve your child's spot. Join any month."
+  title="Preschool Admissions, Open All Year | The Little Graduates, Kochi"
+  description="Admissions are open all year at The Little Graduates, Kaloor, Kochi. Three simple steps: book a free visit, meet us, and reserve your child's spot. Join any month."
 >
   <section class="page-band">
-    <div class="container">
-      <span class="kicker">Admissions {site.enrollYear} · open all year</span>
-      <h1>How to join Little Graduates</h1>
-      <p class="lead">Joining is simple and stress-free. Admissions are open all year — pick a day to visit, see a Montessori morning for yourself, and reserve your child's spot. You can start any month.</p>
-      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem;">
-        <a class="btn btn-pink btn-lg" href="/book-a-tour/">Book a free tour</a>
-        <a class="btn btn-outline btn-lg" href={site.whatsapp}>WhatsApp us</a>
-        <a class="btn btn-outline btn-lg" href={site.phoneHref}>Call {site.phone}</a>
+    <div class="container split">
+      <div>
+        <h1>Admissions are open all year</h1>
+        <p class="lead">Visit, see a Montessori morning for yourself, and reserve your child’s spot. They can start in any month.</p>
+        <div class="btn-row">
+          <a class="btn btn-pink btn-lg" href="/book-a-tour/">Book a free visit</a>
+          <a class="btn btn-white btn-lg" href={site.whatsapp}><Icon name="whatsapp" /> Ask on WhatsApp</a>
+        </div>
       </div>
+      <img class="photo" src="/media/gallery/img_20260430_133542.jpg" alt="Children and teachers sitting together in front of the sky mural" loading="eager" data-sizes="(max-width: 760px) 100vw, 560px" />
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="center"><span class="kicker teal">Three simple steps</span><h2>From hello to first day</h2></div>
-      <div class="grid grid-3" style="margin-top:2.2rem;">
-        {steps.map(([ico, t, d, cta, href], i) => (
-          <div class="card">
-            <div class="ico tint-teal" aria-hidden="true">{ico}</div>
-            <span class="ages">Step {i + 1}</span>
-            <h3 style="margin:.2rem 0 .4rem;">{t}</h3>
-            <p style="color:var(--muted);margin:0 0 1rem;">{d}</p>
-            <a class="btn btn-outline" href={href}>{cta}</a>
-          </div>
-        ))}
-      </div>
+      <h2>From hello to first day</h2>
+      <ol class="steps">
+        {steps.map(([title, text, cta, href]) => <li><h3>{title}</h3><p>{text}</p><a class="text-link" href={href}>{cta}</a></li>)}
+      </ol>
     </div>
   </section>
 
   <section class="section soft">
-    <div class="container">
-      <div class="center"><span class="kicker amber">Why families join any time</span><h2>Flexible, year-round Montessori</h2></div>
-      <div class="grid grid-2" style="margin-top:2rem;">
-        {why.map(([t, d]) => (
-          <div class="card"><h3>{t}</h3><p style="margin:0;">{d}</p></div>
-        ))}
-      </div>
+    <div class="container split top">
+      <h2>Made to fit around your family</h2>
+      <dl class="why">{why.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </div>
   </section>
 
-  <section class="section center">
+  <section class="section">
     <div class="container">
-      <span class="kicker amber">Take it home</span>
-      <h2>Read more at your own pace</h2>
-      <p class="lead center">Download our prospectus and parent guide to read or share with family.</p>
-      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;">
-        <a class="btn btn-pink" href="/files/lg-prospectus.pdf" target="_blank" rel="noopener">📄 Prospectus (PDF)</a>
-        <a class="btn btn-outline" href="/files/lg-parent-guide.pdf" target="_blank" rel="noopener">📘 Parent guide (PDF)</a>
+      <div class="banner">
+        <div><h2>Read more at home</h2><p>Download the prospectus and parent guide to read or share with family.</p></div>
+        <div class="btn-row">
+          <a class="btn btn-white" href="/files/lg-prospectus.pdf" target="_blank" rel="noopener">Prospectus (PDF)</a>
+          <a class="btn btn-white" href="/files/lg-parent-guide.pdf" target="_blank" rel="noopener">Parent guide (PDF)</a>
+        </div>
       </div>
     </div>
   </section>
-
-  <section class="section tight center">
-    <div class="container">
-      <h2>Ready to start?</h2>
-      <p class="lead center">Book a free visit today — it explains us better than any brochure.</p>
-      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;">
-        <a class="btn btn-pink btn-lg" href="/book-a-tour/">Book a free tour</a>
-        <a class="btn btn-outline btn-lg" href="/fees/">See the fee guide</a>
-      </div>
-    </div>
-  </section>
+  <VisitPanel />
 </Base>
+<style>
+  .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.5rem; margin-top: 2rem; }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--sun); color: var(--indigo); font: 700 1.7rem/1 var(--font-head); margin-bottom: 1rem; }
+  .steps h3 { font-size: 1.5rem; margin-bottom: .35rem; }
+  .steps p { margin-bottom: .7rem; }
+  .why { display: grid; gap: 1.3rem; }
+  .why dt { font: 700 1.3rem/1.2 var(--font-head); color: var(--indigo); margin-bottom: .2rem; }
+  @media (max-width: 760px) {
+    .steps { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+    .steps li { position: relative; padding-left: 4.4rem; }
+    .steps li::before { position: absolute; left: 0; top: 0; }
+  }
+</style>

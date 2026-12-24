@@ -1,6 +1,7 @@
 ---
 title: "🤧 \"Achoo!\" and Then What? Teaching Kids What to Do When They Sneeze or Cough"
 date: 2025-06-26
+image: "/media/gallery/img_20260630_094800.jpg"
 categories: ["Uncategorized"]
 tags: ["Best playschool", "child-led learning Kaloor", "early childhood education Kochi", "emotional security preschool", "Little Graduates Kaloor", "Montessori Kaloor", "Montessori playschool Kaloor", "Playschool near me", "safe preschool Kaloor"]
 ---

@@ -2,16 +2,85 @@
 import Base from '../layouts/Base.astro';
 import gallery from '../data/gallery.json';
 import realPhotos from '../data/admissions-photos.json';
+const photos = [...realPhotos, ...gallery.images];
 ---
-<Base title="Gallery - The Little Graduates" description="Moments from our classrooms — Montessori learning, outdoor play, and celebrations at The Little Graduates, Kochi.">
+<Base title="School Photo Gallery | The Little Graduates, Kaloor, Kochi" description="Photos from our classrooms and playground: Montessori learning, circle time, outdoor play and celebrations at The Little Graduates, Kochi.">
   <section class="page-band amber">
-    <div class="container"><span class="kicker amber">A peek inside</span><h1>Classrooms, play and everyday discoveries</h1></div>
+    <div class="container"><h1>A look around</h1><p class="lead">Real photos from our classrooms and playground.</p></div>
   </section>
-  <section class="section">
+  <section class="section tight">
     <div class="container">
-      <div class="grid grid-3" style="margin-top:0;">
-        {[...realPhotos, ...gallery.images].map(img => <img src={img.src} alt={img.alt} loading="lazy" style="border-radius:16px; aspect-ratio:4/3; object-fit:cover; width:100%;" />)}
-      </div>
+      <ul class="wall" id="wall">
+        {photos.map((img, i) => (
+          <li><a href={img.src} aria-label={`Open photo: ${img.alt}`}><img src={img.src} alt={img.alt} loading={i < 4 ? 'eager' : 'lazy'} data-sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 290px" /></a></li>
+        ))}
+      </ul>
+      <p class="btn-row" style="margin-top:2rem;"><a class="btn btn-pink btn-lg" href="/book-a-tour/">See it in person</a><a class="btn btn-outline btn-lg" href="/videos/">Watch videos</a></p>
     </div>
   </section>
+
+  <dialog id="viewer" aria-label="Photo viewer">
+    <img alt="" />
+    <p aria-live="polite"></p>
+    <button type="button" data-step="-1" aria-label="Previous photo">‹</button>
+    <button type="button" data-step="1" aria-label="Next photo">›</button>
+    <button type="button" data-close aria-label="Close">×</button>
+  </dialog>
 </Base>
+
+<style>
+  .wall { list-style: none; columns: 4; column-gap: 1rem; }
+  .wall li { break-inside: avoid; margin-bottom: 1rem; }
+  .wall a { display: block; border-radius: var(--radius); overflow: hidden; }
+  .wall img { width: 100%; }
+  dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: #14173F; color: #fff; }
+  dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto; }
+  dialog img { width: 100%; height: 100%; object-fit: contain; }
+  dialog p { margin: 0; padding: .8rem 4.5rem 1rem; text-align: center; }
+  dialog button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: var(--indigo); font: 700 1.8rem/1 var(--font-body); cursor: pointer; }
+  dialog button:focus-visible { outline-color: var(--sun); }
+  [data-step="-1"] { left: .8rem; bottom: .8rem; }
+  [data-step="1"] { right: .8rem; bottom: .8rem; }
+  [data-close] { right: .8rem; top: .8rem; }
+  @media (max-width: 1000px) { .wall { columns: 3; } }
+  @media (max-width: 640px) { .wall { columns: 2; column-gap: .6rem; } .wall li { margin-bottom: .6rem; } .wall a { border-radius: 12px; } }
+</style>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
+  const photo = viewer.querySelector('img')!;
+  const caption = viewer.querySelector('p')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#wall a')];
+  let current = 0;
+  const show = (index: number) => {
+    current = (index + links.length) % links.length;
+    const thumb = links[current].querySelector('img')!;
+    // Reuse the resized copies rather than the full-size original.
+    photo.srcset = thumb.srcset;
+    photo.sizes = '100vw';
+    photo.src = links[current].href;
+    photo.alt = thumb.alt;
+    caption.textContent = thumb.alt;
+  };
+  links.forEach((link, i) => link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    show(i);
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.dataset.step) show(current + Number(target.dataset.step));
+    else if ('close' in target.dataset) viewer.close();
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  viewer.addEventListener('close', () => links[current].focus());
+  let startX = 0;
+  viewer.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', (e) => {
+    const moved = e.changedTouches[0].clientX - startX;
+    if (Math.abs(moved) > 50) show(current + (moved < 0 ? 1 : -1));
+  });
+</script>

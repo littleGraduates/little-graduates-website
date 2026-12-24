@@ -1,6 +1,7 @@
 ---
 title: "Learning Shift happening in India?- the new CBSE Reform 🌱"
 date: 2025-10-14
+image: "/media/gallery/20260701_121930.jpg"
 categories: ["Uncategorized"]
 ---
 🌱 Building Children for Life, Not Just for Exams

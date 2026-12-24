@@ -2,39 +2,37 @@
 import Base from '../layouts/Base.astro';
 import ReelCards from '../components/ReelCards.astro';
 import ReelLightbox from '../components/ReelLightbox.astro';
+import site from '../data/site.json';
 import videos from '../data/videos.json';
 const reelsByTheme = (k) => videos.reels.filter((r) => r.theme === k);
-const kickerClass = (t) => (t === 'amber' ? 'kicker amber' : t === 'teal' ? 'kicker teal' : 'kicker');
 ---
 <Base
-  title="Videos - The Little Graduates"
+  title="Parent Stories and Classroom Videos | The Little Graduates"
   description="Watch parent stories and real, unedited classroom moments from The Little Graduates Montessori preschool in Kaloor, Kochi."
 >
   <section class="page-band">
     <div class="container">
-      <span class="kicker">Videos</span>
       <h1>See us in action</h1>
-      <p class="lead">Parent stories and unfiltered moments from our classrooms and playground — straight from our Instagram.</p>
+      <p class="lead">Parent stories and unfiltered moments from our classrooms and playground, straight from our Instagram.</p>
     </div>
   </section>
 
-  {videos.groups.map((g) => (
-    <section class="section">
+  {videos.groups.map((g, i) => (
+    <section class:list={['section', 'tight', { soft: i % 2 }]}>
       <div class="container">
-        <div class="center">
-          <span class={kickerClass(g.tint)}>{g.eyebrow}</span>
-          <h2>{g.title}</h2>
-        </div>
-        <p class="lead center" style="margin:.2rem auto 0;">{g.intro}</p>
-        <div style="margin-top:2rem;"><ReelCards reels={reelsByTheme(g.key)} /></div>
+        <h2>{g.title}</h2>
+        <p class="lead">{g.intro}</p>
+        <ReelCards reels={reelsByTheme(g.key)} />
       </div>
     </section>
   ))}
 
-  <section class="section tight center">
+  <section class="section tight">
     <div class="container">
-      <p class="lead center">Follow along for more, every week.</p>
-      <a class="btn btn-pink" href="https://www.instagram.com/the_little_graduates.in/" target="_blank" rel="noopener">Follow us on Instagram</a>
+      <div class="banner">
+        <div><h2>New videos every week</h2><p>Follow along on Instagram for more from the classroom.</p></div>
+        <a class="btn btn-white btn-lg" href={site.instagram} target="_blank" rel="noopener">Follow us on Instagram</a>
+      </div>
     </div>
   </section>
 

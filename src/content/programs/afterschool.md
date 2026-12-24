@@ -1,7 +1,7 @@
 ---
 ages: "3 to 10 years"
 order: 6
-title: "Afterschool Program"
+title: "Afterschool care"
 date: 2025-04-17
 excerpt: "A relaxed yet purposeful afterschool space for children to explore art, life skills, stories, and play — while feeling safe, supported, and socially connected.
 

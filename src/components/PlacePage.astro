@@ -1,0 +1,45 @@
+---
+// Shared layout for the pages parents reach from a search: Kaloor, Elamakara and daycare.
+import Icon from './Icon.astro';
+import VisitPanel from './VisitPanel.astro';
+import site from '../data/site.json';
+interface Props {
+  title: string; lead: string; image: string; imageAlt: string; pills: string[];
+  points?: [string, string][]; pointsTitle?: string; visitTitle: string; place?: string; tint?: string; programme?: string;
+}
+const { title, lead, image, imageAlt, pills, points = [], pointsTitle, visitTitle, place, tint = '', programme } = Astro.props;
+---
+<section class:list={['page-band', tint]}>
+  <div class="container split">
+    <div>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="btn-row">
+        <a class="btn btn-pink btn-lg" href={`/book-a-tour/${programme ? `?programme=${programme}` : ''}`}>Book a free visit</a>
+        <a class="btn btn-white btn-lg" href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
+      </div>
+      <div class="pill-row">
+        {pills.map((p) => <span class="pill">{p}</span>)}
+        <a class="pill" href={site.googleProfile} target="_blank" rel="noopener">Google parent reviews</a>
+      </div>
+    </div>
+    <img class="photo" src={image} alt={imageAlt} loading="eager" data-sizes="(max-width: 760px) 100vw, 560px" />
+  </div>
+</section>
+{points.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <h2>{pointsTitle}</h2>
+      <dl class="points">{points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <slot name="after-points" />
+    </div>
+  </section>
+)}
+<slot />
+<VisitPanel title={visitTitle} place={place} />
+<style>
+  .page-band h1 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); }
+  .points { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.8rem 3.5rem; margin-top: 1.5rem; }
+  .points dt { font: 700 1.4rem/1.2 var(--font-head); color: var(--indigo); margin-bottom: .3rem; }
+  @media (max-width: 760px) { .points { grid-template-columns: minmax(0,1fr); gap: 1.3rem; } }
+</style>
