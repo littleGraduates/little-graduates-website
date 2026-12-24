@@ -75,6 +75,7 @@ const button = { tour: 'Book my visit', fees: 'Show me the fee guide', contact: 
   <p class="small">
     {type === 'tour' && 'We’ll confirm on WhatsApp. '}{type === 'contact' && 'We reply within one business day. '}
     Prefer to talk? <a href={site.whatsapp}>WhatsApp us</a> or call <a href={site.phoneHref}>{site.phone}</a>.
+    <br/><a href="/privacy-policy/#this-website">How we use your details</a>
   </p>
 </form>
 <div data-lead-done={type} tabindex="-1" hidden></div>

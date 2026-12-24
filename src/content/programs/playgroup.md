@@ -12,8 +12,11 @@ image: /media/programs/playgroup-2026.webp
 imageAlt: "A teacher helping a young child match red wooden shapes to their cards"
 ---
 Your little one is taking their first steps into a world of independence, exploration, and connection. Our Playgroup program is built to nurture curiosity, confidence, and a sense of routine, all through purposeful play and gentle guidance.
+
 Children in this age group begin to understand their environment, develop relationships, and express themselves through movement, sound, and interaction. In our thoughtfully prepared environment, they’re free to explore Montessori materials, develop practical life skills, and enjoy sensory-rich experiences.
+
 The day is designed to allow space for both independence and bonding, with activities that build emotional resilience and early learning habits.
+
 A Playgroup child’s day includes:
 
 * Free exploration of Montessori materials
