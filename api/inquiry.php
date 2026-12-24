@@ -77,6 +77,15 @@ function crm_post(string $url, $body, array $headers): array {
 }
 
 if ($type === 'tour') {
+  // The campus is closed on Sundays and closes at 5 pm on Saturdays.
+  $visitDate = trim($data['visit_date'] ?? '');
+  $day = DateTime::createFromFormat('!Y-m-d', $visitDate);
+  if ($day && $day->format('w') === '0') {
+    out(['ok' => false, 'error' => 'We are closed on Sundays. Please choose another day.'], 422);
+  }
+  if ($day && $day->format('w') === '6' && trim($data['visit_slot'] ?? '') > '16:30') {
+    out(['ok' => false, 'error' => 'On Saturdays the last visit is at 4:30 pm. Please choose an earlier time.'], 422);
+  }
   // Real slot booking. book_visit.php trusts the forwarded client IP for its
   // per-parent rate limit because we present the shared secret.
   $form = http_build_query([
@@ -84,7 +93,7 @@ if ($type === 'tour') {
     'phone'       => $phone,
     'child_name'  => trim($data['child_name'] ?? ''),
     'programme'   => trim($data['programme'] ?? ''),
-    'visit_date'  => trim($data['visit_date'] ?? ''),
+    'visit_date'  => $visitDate,
     'visit_slot'  => trim($data['visit_slot'] ?? ''),
     'website_url' => '',                       // empty honeypot
     'format'      => 'json',
