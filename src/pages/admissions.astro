@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import VisitPanel from '../components/VisitPanel.astro';
 import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
+import { nextYear } from '../data/school-year';
 
 const steps = [
   ['Book a free visit', 'Pick a day and time that suits you. It takes about 30 minutes.', 'Choose a time', '/book-a-tour/'],
@@ -24,7 +25,7 @@ const why = [
     <div class="container split">
       <div>
         <h1>Admissions are open all year</h1>
-        <p class="lead">Visit, see a Montessori morning for yourself, and reserve your child’s spot. They can start in any month.</p>
+        <p class="lead">Visit, see a Montessori morning for yourself, and reserve your child’s spot. They can start in any month, and you can already visit and ask about {nextYear}.</p>
         <div class="btn-row">
           <a class="btn btn-pink btn-lg" href="/book-a-tour/">Book a free visit</a>
           <a class="btn btn-white btn-lg" href={site.whatsapp}><Icon name="whatsapp" /> Ask on WhatsApp</a>

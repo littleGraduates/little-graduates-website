@@ -25,6 +25,7 @@ const programs = defineCollection({
     level: z.number().optional(),   // Montessori level 0–3 (Playgroup→UKG); omit for Daycare/Afterschool
     excerpt: z.string().optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 

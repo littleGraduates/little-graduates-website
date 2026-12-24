@@ -5,7 +5,7 @@ const programmes = await getProgrammes();
 <div class="programmes">
   {programmes.map((p) => (
     <a href={`/programs/${p.id}/`}>
-      {p.data.image && <img src={p.data.image} alt="" data-sizes="(max-width: 600px) 130px, (max-width: 1000px) 45vw, 380px" />}
+      {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} data-sizes="(max-width: 600px) 130px, (max-width: 1000px) 45vw, 380px" />}
       <div>
         <h3>{p.data.title}</h3>
         <p class="ages">{p.data.ages}</p>
@@ -19,7 +19,7 @@ const programmes = await getProgrammes();
   a { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--text); transition: border-color .15s; }
   a:hover { border-color: var(--indigo); }
   a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
-  img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
   a > div { padding: 1.2rem 1.4rem 1.5rem; }
   h3 { font-size: 1.45rem; margin-bottom: .45rem; }
   .ages { margin-bottom: .7rem; }

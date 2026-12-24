@@ -27,7 +27,7 @@ const path = `/programs/${item.id}/`;
           <a class="btn btn-white btn-lg" href="/fees/">See the fee guide</a>
         </div>
       </div>
-      {item.data.image && <img class="photo" src={item.data.image} alt="" loading="eager" data-sizes="(max-width: 760px) 100vw, 560px" />}
+      {item.data.image && <img class="photo" src={item.data.image} alt={item.data.imageAlt ?? ''} loading="eager" data-sizes="(max-width: 760px) 100vw, 560px" />}
     </div>
   </section>
 

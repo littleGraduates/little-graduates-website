@@ -1,0 +1,19 @@
+---
+// The school's Google rating, typed in by hand in the site settings. Check it against
+// the Google profile now and then; clearing the rating hides this everywhere.
+import site from '../data/site.json';
+const rating = site.googleRating;
+const count = site.googleReviewCount;
+---
+{rating && count && (
+  <a class="google-rating" href={site.googleProfile} target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.6 2.9 5.9 6.500.900-4.700 4.600 1.100 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.400l6.500-.900Z"/></svg>
+    <span><strong>{rating} out of 5</strong> from {count} Google reviews</span>
+  </a>
+)}
+<style>
+  .google-rating { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--indigo-deep); font-size: 1.05rem; }
+  .google-rating svg { flex: none; }
+  .google-rating span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .google-rating:hover span { text-decoration-thickness: 2px; }
+</style>

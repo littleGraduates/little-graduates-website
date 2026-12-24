@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro';
 import VisitPanel from '../components/VisitPanel.astro';
 import { levels } from '../data/curriculum';
+import { feeYear } from '../data/school-year';
 ---
 <Base
-  title="Montessori Curriculum 2026–27 | The Little Graduates, Kochi"
-  description="A snapshot of the 2026–27 Montessori-based 6T curriculum at The Little Graduates, Kaloor — learning outcomes for Playgroup, Nursery, LKG and UKG across language, maths, sensorial and the world around us."
+  title={`Montessori Curriculum ${feeYear} | The Little Graduates, Kochi`}
+  description={`A snapshot of the ${feeYear} Montessori-based 6T curriculum at The Little Graduates, Kaloor — learning outcomes for Playgroup, Nursery, LKG and UKG across language, maths, sensorial and the world around us.`}
 >
   <section class="page-band teal">
     <div class="container">
-      <p class="kicker">Curriculum 2026–27</p>
+      <p class="kicker">Curriculum {feeYear}</p>
       <h1>What your child learns</h1>
       <p class="lead">Our Montessori-based <strong>6T curriculum</strong> is built with Kreedo and fully aligned with <strong>NEP 2020 &amp; the NCF</strong>. Children start with things they can hold and move to ideas at their own pace.</p>
       <p class="pill-row">{levels.map((l) => <a class="pill" href={`#level-${l.level}`}>{l.name}</a>)}</p>
