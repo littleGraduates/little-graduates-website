@@ -28,13 +28,9 @@ We use Google Analytics to see how many people visit, which pages they read and 
 
 Some pages show a Google map, and the videos page plays our Instagram videos when you tap them. Google and Instagram then receive your connection details and may set their own cookies. Links to WhatsApp, Google and Instagram open those services, and their own privacy policies apply there.
 
-### Photos of children
+### Questions about your details or a photo
 
-If your child appears in a photo here and you would like it taken down, write to us and we will remove it.
-
-### Your choices
-
-Write to **info@thelittlegraduates.in** or call [+91 95624 40111](tel:+919562440111) to ask what we hold about you, correct it, or have it deleted. We may first check that the request comes from you. We may need to keep some records, such as fee receipts, where the law requires it.
+Write to **info@thelittlegraduates.in** or call [+91 95624 40111](tel:+919562440111) with any question about the details you gave us, or about a photo on this site. We may first check that the question comes from you.
 
 ## Little Graduates Android app
 
