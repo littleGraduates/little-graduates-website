@@ -35,6 +35,7 @@ collections:
       - { name: order, label: Display order, widget: number }
       - { name: excerpt, label: Short description, required: false }
       - { name: image, label: Image, widget: image, required: false }
+      - { name: imageAlt, label: Describe the image, required: false }
       - { name: body, label: Details, widget: markdown }
 
   - name: events
@@ -79,6 +80,8 @@ collections:
           - { name: logo, label: Logo, widget: image }
           - { name: logoRemote, label: Legacy logo URL, required: false }
           - { name: googleReviews, label: Google reviews label }
+          - { name: googleRating, label: "Google rating, as shown on Google Maps (leave empty to hide)", required: false }
+          - { name: googleReviewCount, label: Number of Google reviews, widget: number, required: false }
           - { name: closedDates, label: "Closed days, no visits (YYYY-MM-DD)", widget: list, required: false }
       - name: gallery
         label: Gallery
