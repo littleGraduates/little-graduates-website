@@ -4,6 +4,10 @@ start: 2027-02-06
 location: "The Little Graduates, Kaloor, Kochi"
 excerpt: "Help us name our Second Annual Day on 6 February 2027. Suggest a creative name, and a parent poll will choose the official one."
 seoDescription: "The Little Graduates' Second Annual Day is on 6 February 2027. Parents are invited to suggest a name for the celebration."
+image: "/media/events/aarambh-2026-children.jpg"
+imageAlt: "Children on the stage edge with rainbow ribbons at Aarambh 2026"
+imageWidth: 1800
+imageHeight: 1350
 ctaLabel: "Suggest a name"
 ctaUrl: "https://mtt.thelittlegraduates.in/survey.php?t=20f528b117d0a3173aa9532d381d0bf676ecb6862e6d75d32aa2745b29ad03fb"
 ---
@@ -29,6 +33,10 @@ Let's put our thinking caps on and come up with a name that captures the magic o
 1. Share your suggested event name with us.
 2. We will shortlist the most exciting suggestions.
 3. A parent poll will decide our official name for Annual Day on 6 February 2027!
+
+### Moments from Aarambh 2026
+
+![Children in gold and blue costumes on stage at Aarambh 2026](/media/events/aarambh-2026-stage.jpg)
 
 Let's name this celebration together! ❤️
 
