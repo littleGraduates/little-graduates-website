@@ -1,6 +1,9 @@
 @font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('/media/fonts/baloo2.woff2') format('woff2'); }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/media/fonts/nunito.woff2') format('woff2'); }
 @font-face { font-family: 'Noto Sans Malayalam'; font-style: normal; font-weight: 400; font-display: swap; src: url('/media/fonts/noto-sans-malayalam.woff2') format('woff2'); unicode-range: U+0D00-0D7F; }
+/* Baloo Chettan 2 with its Malayalam language rule removed: that rule left out the joined
+   letters, so headings on lang="ml" pages showed split ones. Do not swap in the stock file. */
+@font-face { font-family: 'Baloo Chettan 2'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/media/fonts/baloo-chettan2-malayalam.woff2') format('woff2'); unicode-range: U+0D00-0D7F; }
 /* Colours come from the classroom: sunshine-yellow shelves, the sky mural,
    the garden, and the pink and indigo of the logo. */
 :root {
@@ -36,7 +39,7 @@
   --radius-pill: 999px;
   --shadow-sm: 0 1px 2px rgba(43,47,119,.08);
   --shadow: 0 10px 30px rgba(43,47,119,.12);
-  --font-head: 'Baloo 2', 'Noto Sans Malayalam', system-ui, sans-serif;
+  --font-head: 'Baloo 2', 'Baloo Chettan 2', 'Noto Sans Malayalam', system-ui, sans-serif;
   --font-body: 'Nunito', 'Noto Sans Malayalam', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --maxw: 1200px;
 }

@@ -7,6 +7,9 @@ import { saturdayHours, weekdayHours } from '../data/opening-hours';
 const { title = site.name, description = "A joyful Montessori preschool in the heart of Kaloor, Kochi. Ages 1.5 to 6.", image = "/media/og-default.jpg", imageWidth = 1200, imageHeight = 630 } = Astro.props;
 // Pages whose main content is a form hide the floating buttons, which would cover the fields.
 const { contactBar = true } = Astro.props;
+// The header and footer stay in English on a page written in another language.
+const { lang = 'en' } = Astro.props;
+const chromeLang = lang === 'en' ? undefined : 'en';
 const ogImage = new URL(image, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const nav = [
@@ -66,7 +69,7 @@ const siteSchema = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -105,7 +108,7 @@ const siteSchema = {
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" lang={chromeLang}>
     <div class="container header-inner">
       <a href="/" class="brand" aria-label={`${site.name}, home`}>
         <img src={site.logo} alt="" width="52" height="52" data-raw />
@@ -113,6 +116,7 @@ const siteSchema = {
       </a>
       <nav id="primary-navigation" aria-label="Main navigation">
         {nav.map(([label, href]) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
+        <a class="menu-only" lang="ml" href="/malayalam/" aria-current={isCurrent('/malayalam/') ? 'page' : undefined}>മലയാളം</a>
       </nav>
       <a href="/book-a-tour/" class="btn btn-pink nav-cta">Book a tour</a>
       <button type="button" class="nav-burger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><Icon name="menu" size={28} /></button>
@@ -121,7 +125,7 @@ const siteSchema = {
 
   <main id="main-content" tabindex="-1"><slot /></main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" lang={chromeLang}>
     <div class="container">
       <div class="foot-top">
         <div>
@@ -158,14 +162,14 @@ const siteSchema = {
           <a href={site.googleProfile} target="_blank" rel="noopener">Google reviews</a>
         </div>
       </div>
-      <p class="foot-bottom">© {new Date().getFullYear()} {site.name} · <a href="/privacy-policy/">Privacy policy</a></p>
+      <p class="foot-bottom">© {new Date().getFullYear()} {site.name} · <a href="/privacy-policy/">Privacy policy</a> · <a href="/malayalam/" lang="ml">മലയാളം</a></p>
     </div>
   </footer>
 
   {contactBar && (
     <>
-      <a class="whatsapp-float" data-float href={site.whatsapp}><Icon name="whatsapp" /> WhatsApp us</a>
-      <aside class="contact-bar" aria-label="Contact the school">
+      <a class="whatsapp-float" data-float lang={chromeLang} href={site.whatsapp}><Icon name="whatsapp" /> WhatsApp us</a>
+      <aside class="contact-bar" aria-label="Contact the school" lang={chromeLang}>
         <a href={site.phoneHref}><Icon name="phone" />Call</a>
         <a href={site.whatsapp}><Icon name="whatsapp" />WhatsApp</a>
         <a class="main" href="/book-a-tour/">Book a tour</a>
@@ -180,6 +184,7 @@ const siteSchema = {
     nav { display: flex; align-items: center; gap: .15rem; }
     nav a { color: var(--indigo); font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; white-space: nowrap; padding: .45rem .7rem; border-radius: var(--radius-pill); }
     nav a:hover, nav a[aria-current="page"] { background: var(--sun-soft); }
+    .menu-only { display: none; }
     .nav-cta { min-height: 44px; padding: .5rem 1.2rem; white-space: nowrap; }
     .nav-burger { display: none; color: var(--indigo); cursor: pointer; width: 46px; height: 46px; border: 0; background: transparent; place-items: center; margin-right: -.5rem; }
 
@@ -209,6 +214,7 @@ const siteSchema = {
       }
       nav.is-open { display: flex; }
       nav a { padding: .8rem .8rem; font-size: 1.12rem; }
+      .menu-only { display: block; }
     }
     @media (max-width: 760px) {
       .foot-top { grid-template-columns: 1fr 1fr; gap: 1.6rem 1.25rem; }
