@@ -12,8 +12,11 @@ image: /media/programs/lkg-2026.webp
 imageAlt: "A child with a pencil in hand, looking at number and dot cards laid out on a mat"
 ---
 Children in LKG are entering a phase of focused learning. They start to seek answers, build patterns, and apply logic. Our LKG program meets this developmental leap with a blend of structure, creativity, and freedom to explore.
+
 We continue with the concrete-to-abstract approach, where concepts are first introduced through hands-on Montessori materials before being extended to books and worksheets. At this stage, language and number skills grow deeper, and children begin expressing themselves more clearly—verbally, emotionally, and creatively.
+
 With a mixed-age environment, learners naturally collaborate, help, and inspire one another. This peer learning forms a strong base for leadership, kindness, and self-regulation.
+
 An LKG child’s day includes:
 
 * Reading readiness and phonetic blending

@@ -12,8 +12,11 @@ image: /media/programs/nursery-2026.webp
 imageAlt: "A child choosing from a tray of coloured counting rods beside an open activity book"
 ---
 At this stage, children are eager to make sense of the world. Our Nursery program channels this natural curiosity into purposeful activity, supporting independence, confidence, and a growing love for learning.
+
 In a mixed-age setup, children learn not just from adults, but also from each other. Older children model skills and routines, while younger ones absorb and mimic. The result is a beautiful cycle of collaboration and social growth.
+
 We focus on early literacy and numeracy through hands-on materials, real-life activities, and play-based learning. Concepts are introduced through the “concrete to abstract” approach, giving each child the time and space to make meaningful connections.
+
 A Nursery child’s day includes:
 
 * Phonics and early literacy activities

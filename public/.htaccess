@@ -14,6 +14,8 @@ DirectoryIndex index.html
   RewriteRule ^kunjuviralukal/index\.html$ /events/ [R=301,L]
   RewriteRule ^events/kunjuviralukal-let-me-be-little/?$ /events/ [R=301,L]
   RewriteRule ^events/kunjuviralukal-let-me-be-little/index\.html$ /events/ [R=301,L]
+  # Event pages that never had any text or photos (removed Dec 2026).
+  RewriteRule ^events/(father-s-day-fun-game|may-summer-camp|school-reopening)(/|/index\.html)?$ /events/ [R=301,L]
 </IfModule>
 
 # Custom 404

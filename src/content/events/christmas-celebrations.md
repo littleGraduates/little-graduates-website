@@ -1,5 +1,5 @@
 ---
-start: 2025-12-19
+start: 2025-12-23
 title: "Christmas Celebrations"
 date: 2025-12-16
 seoDescription: "Join us for festive Christmas celebrations at Little Graduates! Enjoy music, stories, and fun activities for children."
@@ -8,8 +8,8 @@ Dear Parents,
 
 We are happy to invite your child to our **Christmas Celebration at Little Graduates** 🎄
 
-📅 **Date:** 23/12/2025  
-⏰ **Time:** 9:30am -12:30  
+📅 **Date:** 23 December 2025  
+⏰ **Time:** 9:30 am – 12:30 pm  
 📍 **Venue:** Little Graduates Preschool, Kaloor
 
 The celebration will include:
