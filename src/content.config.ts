@@ -26,6 +26,7 @@ const programs = defineCollection({
     excerpt: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    seoDescription: z.string().optional(),
   }),
 });
 

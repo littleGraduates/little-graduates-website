@@ -3,6 +3,7 @@ title: "Preparing Your Child for Preschool – Emotionally & Practically"
 date: 2025-04-14
 image: "/media/gallery/20260619_114957.jpg"
 categories: ["Uncategorized"]
+seoDescription: "Simple ways to get your child ready for preschool, both emotionally and practically, from the teachers at The Little Graduates in Kaloor, Kochi."
 ---
 ## How to help your child --
 

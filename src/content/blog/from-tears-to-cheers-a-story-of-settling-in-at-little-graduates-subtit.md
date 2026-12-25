@@ -2,6 +2,7 @@
 title: "From Tears to Cheers: A Story of Settling in at Little Graduates"
 date: 2025-12-16
 categories: ["Uncategorized"]
+seoDescription: "A story of one child settling in at The Little Graduates in Kaloor, Kochi: from tears at the gate to walking in with confidence."
 ---
 Watching your child transition from anxiety to confidence is our favorite story to tell.
 

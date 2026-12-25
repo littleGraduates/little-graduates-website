@@ -8,6 +8,13 @@ export function cover(post: Post): string | undefined {
   return post.body?.match(/!\[[^\]]*\]\((\/media\/[^)\s]+\.(?:jpe?g|png|webp))/i)?.[1];
 }
 
+/** Title for search results: no emoji, and the school's name only where it fits in about 60 characters. */
+export function searchTitle(post: Post): string {
+  const title = post.data.title.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s+/g, ' ').trim();
+  const full = `${title} | The Little Graduates`;
+  return full.length <= 60 || !/graduates/i.test(title) && full.length <= 65 ? full : title;
+}
+
 export const postDate = (post: Post) =>
   post.data.date.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 

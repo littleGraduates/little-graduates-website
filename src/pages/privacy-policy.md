@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: "Privacy Policy"
+description: "How The Little Graduates preschool in Kaloor, Kochi handles details from website visitors, parents and users of its Android app."
 ---
 This page covers two things: [this website](#this-website), for parents and visitors, and [the Android app](#little-graduates-android-app), for our staff and drivers.
 

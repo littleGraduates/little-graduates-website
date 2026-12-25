@@ -2,6 +2,7 @@
 title: "Breaking the Silence: Speech Therapy Awareness at Little Graduates Playschool, Kochi"
 date: 2025-08-11
 categories: ["Uncategorized"]
+seoDescription: "What parents learned about speech delay at our Speech Therapy Awareness Session on 9 August 2025 at The Little Graduates, Kaloor, Kochi."
 ---
 ## 
 

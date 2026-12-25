@@ -34,6 +34,7 @@ collections:
       - { name: ages, label: Age range }
       - { name: order, label: Display order, widget: number }
       - { name: excerpt, label: Short description, required: false }
+      - { name: seoDescription, label: SEO description, required: false }
       - { name: image, label: Image, widget: image, required: false }
       - { name: imageAlt, label: Describe the image, required: false }
       - { name: body, label: Details, widget: markdown }

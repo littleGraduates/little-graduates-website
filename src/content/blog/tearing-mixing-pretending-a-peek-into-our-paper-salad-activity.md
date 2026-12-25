@@ -2,6 +2,7 @@
 title: "Tearing, Mixing, Pretending: A Peek into Our Paper Salad Activity"
 date: 2025-07-18
 categories: ["Uncategorized"]
+seoDescription: "Our Paper Salad Activity is a pretend cooking game that builds fine motor skills, colour recognition and creativity. See how it works."
 ---
 ### 
 

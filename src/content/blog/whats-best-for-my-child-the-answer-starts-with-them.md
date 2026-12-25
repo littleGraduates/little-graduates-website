@@ -2,6 +2,7 @@
 title: "What’s Best for My Child? The Answer Starts with Them"
 date: 2025-07-10
 categories: ["Uncategorized"]
+seoDescription: "Wondering what is best for your child? Start with what interests them. A Montessori view for parents from The Little Graduates in Kaloor, Kochi."
 ---
 ## How to Support Your Child’s Learning Without Pressure or Overload
 

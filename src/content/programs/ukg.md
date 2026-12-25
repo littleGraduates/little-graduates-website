@@ -10,6 +10,7 @@ excerpt: "Students build strong academic readiness for primary school while enha
 	Staff Ratio: 1 to 12"
 image: /media/programs/ukg-2026.webp
 imageAlt: "A child working through a number activity book, with friends busy at their own mats"
+seoDescription: "Montessori UKG in Kaloor, Kochi for ages 5 to 6. Reading, writing and maths that get your child ready for primary school, learned hands-on."
 ---
 By UKG, children are becoming confident thinkers, active problem-solvers, and expressive communicators. Our UKG program is designed to deepen academic foundations while nurturing emotional intelligence and independence.
 

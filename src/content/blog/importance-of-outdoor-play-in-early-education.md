@@ -2,6 +2,7 @@
 title: "Importance of Outdoor Play in Early Education"
 date: 2025-09-29
 categories: ["Uncategorized"]
+seoDescription: "Why outdoor play matters in the early years, for strong bodies, curious minds and calm children, and how we make time for it in Kaloor, Kochi."
 ---
 ## Introduction
 

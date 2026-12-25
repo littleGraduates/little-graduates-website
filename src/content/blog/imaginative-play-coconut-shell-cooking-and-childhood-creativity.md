@@ -2,6 +2,7 @@
 title: "Imaginative Play: Coconut Shell Cooking and Childhood Creativity"
 date: 2025-10-09
 categories: ["Uncategorized"]
+seoDescription: "Children at The Little Graduates in Kaloor invented a cooking game with coconut shells. What nature-based pretend play does for creativity."
 ---
 **How Nature-Based Play Inspires Creativity at Little Graduates Early Learning Centre, Kaloor**
 
