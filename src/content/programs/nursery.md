@@ -7,7 +7,7 @@ date: 2025-04-17
 excerpt: "Students explore early literacy, numeracy, and environmental awareness through active, hands-on learning. In a mixed-age setup, they thrive emotionally and intellectually while building independence and empathy.
 
 	Enrollment: Mixed-age group
-	Staff Ratio: 1 to 12"
+	Staff Ratio: 1 to 10"
 image: /media/programs/nursery-2026.webp
 imageAlt: "A child choosing from a tray of coloured counting rods beside an open activity book"
 seoDescription: "Montessori nursery in Kaloor, Kochi for ages 3 to 4. Early reading and number skills through hands-on work, play and mixed-age classes."

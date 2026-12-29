@@ -7,10 +7,10 @@ date: 2019-09-26
 excerpt: "Children thrive in a mixed-age Montessori environment where learning happens naturally through observation, hands-on exploration, and social collaboration. The program nurtures independence, empathy, and foundational learning through purposeful play.
 
 	Enrollment: Mixed-age group
-	Staff Ratio: 1 to 12"
+	Staff Ratio: 1 to 10"
 image: /media/programs/playgroup-2026.webp
 imageAlt: "A teacher helping a young child match red wooden shapes to their cards"
-seoDescription: "Montessori playgroup in Kaloor, Kochi for ages 1.5 to 3. Hands-on play, songs, stories and outdoor time, with one adult for every 12 children."
+seoDescription: "Montessori playgroup in Kaloor, Kochi for ages 1.5 to 3. Hands-on play, songs, stories and outdoor time, with one adult for every 10 children."
 ---
 Your little one is taking their first steps into a world of independence, exploration, and connection. Our Playgroup program is built to nurture curiosity, confidence, and a sense of routine, all through purposeful play and gentle guidance.
 

@@ -7,7 +7,7 @@ date: 2025-04-17
 excerpt: "Students build strong academic readiness for primary school while enhancing self-regulation, collaboration, and leadership — all rooted in active, purposeful learning.
 
 	Enrollment: Mixed-age group
-	Staff Ratio: 1 to 12"
+	Staff Ratio: 1 to 10"
 image: /media/programs/ukg-2026.webp
 imageAlt: "A child working through a number activity book, with friends busy at their own mats"
 seoDescription: "Montessori UKG in Kaloor, Kochi for ages 5 to 6. Reading, writing and maths that get your child ready for primary school, learned hands-on."
