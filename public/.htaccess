@@ -100,6 +100,20 @@ Redirect 301 "/contacts/" "/contact/"
 Redirect 301 "/contacts-classic/" "/contact/"
 Redirect 301 "/programs-classic/" "/programs/"
 RedirectMatch 301 ^/schedule-appointment/?$ /book-a-tour/
+# Old WordPress pages that Google was still visiting in December 2026 (Search Console, 404 list)
+RedirectMatch 301 ^/contacts\.html$ /contact/
+RedirectMatch 301 ^/(home|home-beta)/?$ /
+RedirectMatch 301 ^/visit/?$ /book-a-tour/
+RedirectMatch 301 ^/privacy-policy-[23]/?$ /privacy-policy/
+RedirectMatch 301 ^/staffs/ /about/
+RedirectMatch 301 ^/program/playgroup /programs/playgroup/
+RedirectMatch 301 ^/program/nursery /programs/nursery/
+RedirectMatch 301 ^/program/lower-kindergarten /programs/lkg/
+RedirectMatch 301 ^/program/upper-kindergarten /programs/ukg/
+RedirectMatch 301 ^/program/daycare /programs/daycare/
+RedirectMatch 301 ^/program/after /programs/afterschool/
+RedirectMatch 301 ^/category/(.*/)?montessori/?$ /blog/
+RedirectMatch 301 ^/(author/[^/]+|blog/page/[0-9]+)/?$ /blog/
 Redirect 301 "/prices/" "/fees/"
 Redirect 301 "/fees-inquiry/" "/fees/"
 Redirect 301 "/fees-inquiry" "/fees/"
