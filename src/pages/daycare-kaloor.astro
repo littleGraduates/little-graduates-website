@@ -4,7 +4,7 @@ import PlacePage from '../components/PlacePage.astro';
 import { campusSchema } from '../data/campus';
 import { weekdayHours, saturdayHours } from '../data/opening-hours';
 
-const schema = campusSchema('ChildCare', 'A safe, loving full-day daycare in Kaloor, Kochi for children aged 3–10 — Montessori-enriched care, meals, naps and a huge playground, open until 6:30 pm on weekdays and 5 pm on Saturdays.');
+const schema = campusSchema('ChildCare', 'A safe, loving full-day daycare in Kaloor, Kochi for children aged 1.5–10 — Montessori-enriched care, meals, naps and a huge playground, open until 6:30 pm on weekdays and 5 pm on Saturdays.');
 const care: [string, string][] = [
   ['Hours for working families', 'Open 8:30 am to 6:30 pm on weekdays and 9 am to 5 pm on Saturdays. Closed on Sundays.'],
   ['Meals and naps', 'Calm nap times and a gentle daily rhythm, so your child is rested and happy.'],
@@ -22,13 +22,13 @@ const week = [
 ---
 <Base
   title="Daycare in Kaloor, Kochi | The Little Graduates"
-  description="Full-day daycare in Kaloor, Kochi for ages 3 to 10, with meals, naps and a big playground. Open until 6:30 pm on weekdays and 5 pm on Saturdays."
+  description="Full-day daycare in Kaloor, Kochi for ages 1.5 to 10, with meals, naps and a big playground. Open until 6:30 pm on weekdays and 5 pm on Saturdays."
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
   <PlacePage
     tint="teal"
     title="A safe, loving daycare in Kaloor, Kochi"
-    lead="Full-day care for children aged 3 to 10, with caring teachers, meals and naps, and a huge playground. Open late enough for working parents."
+    lead="Full-day care for children aged 1.5 to 10, with caring teachers, meals and naps, and a huge playground. Open late enough for working parents."
     image="/media/gallery/img_20260629_122245.jpg"
     imageAlt="Two children playing in the ball pit"
     pills={[weekdayHours, saturdayHours, '1:10 ratio']}
