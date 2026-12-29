@@ -55,6 +55,9 @@ a { color: var(--pink-ink); text-decoration: none; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
 .banner :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
 img { max-width: 100%; height: auto; display: block; }
+/* The build wraps top-of-page photos in <picture>; the img itself stays the layout box. */
+picture { display: contents; }
+picture > source { display: none; }
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
 .narrow { max-width: 760px; }
 .section { padding: clamp(3rem, 6vw, 5rem) 0; position: relative; }

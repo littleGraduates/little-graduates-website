@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PlacePage from '../components/PlacePage.astro';
-import { campusSchema } from '../data/campus';
+import { campusSchema, directionsUrl } from '../data/campus';
+import { saturdayHours, weekdayHours } from '../data/opening-hours';
 const schema = campusSchema('Preschool', 'A joyful Montessori preschool in Elamakara, Kochi for ages 1.5 to 6 — caring teachers, small classes and a vibrant campus on Kattayil Road.');
 ---
 <Base
@@ -28,6 +29,14 @@ const schema = campusSchema('Preschool', 'A joyful Montessori preschool in Elama
           <p>Need a longer day? See our <a class="text-link" href="/daycare-kaloor/">daycare</a>.</p>
           <p class="btn-row"><a class="btn btn-outline" href="/programs/">See our programs</a><a class="btn btn-outline" href="/about/">More about us</a></p>
         </div>
+      </div>
+    </section>
+    <section class="section soft">
+      <div class="container narrow">
+        <h2>Finding us in Elamakara</h2>
+        <p style="margin-top:.8rem;">You may see the area written as Elamakara or Elamakkara. It is the same place. We are on Kattayil Road, near Little Flower Church, Pottakuzhi, between Elamakkara and Kaloor.</p>
+        <p>We are open {weekdayHours} and {saturdayHours}. Children can join in any month.</p>
+        <p class="btn-row"><a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">Get directions</a></p>
       </div>
     </section>
   </PlacePage>

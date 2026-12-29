@@ -95,7 +95,6 @@ const siteSchema = {
   <slot name="head" />
   <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
-  {ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>}
   {ga4Id && (
     <script define:vars={{ ga4Id }}>
       window.dataLayer = window.dataLayer || [];
@@ -104,6 +103,19 @@ const siteSchema = {
       window.gtag = function gtag(){ dataLayer.push(arguments); };
       gtag('js', new Date());
       gtag('config', ga4Id);
+      // Google's file (about 100 KB) waits for the page's own photos, or for the first touch.
+      // Anything recorded before it arrives sits in dataLayer and is sent once it loads.
+      let asked = false;
+      const loadAnalytics = () => {
+        if (asked) return;
+        asked = true;
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`;
+        document.head.append(tag);
+      };
+      ['pointerdown', 'keydown', 'scroll'].forEach((name) => addEventListener(name, loadAnalytics, { once: true, passive: true }));
+      addEventListener('load', () => setTimeout(loadAnalytics, 1000));
     </script>
   )}
 </head>
@@ -148,8 +160,8 @@ const siteSchema = {
           <p>{weekdayHours}<br/>{saturdayHours}<br/>Sunday closed</p>
         </div>
         <div>
-          <a href={site.phoneHref}>{site.phone}</a>
-          <a href={site.whatsapp}>Chat on WhatsApp</a>
+          <a href={site.phoneHref}>Call {site.phone}</a>
+          <a href={site.whatsapp}>WhatsApp {site.whatsappPhone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

@@ -75,6 +75,7 @@ collections:
           - { name: tagline, label: Tagline }
           - { name: phone, label: Phone (display) }
           - { name: phoneHref, label: Phone (tel link) }
+          - { name: whatsappPhone, label: WhatsApp number (display), required: false }
           - { name: whatsapp, label: WhatsApp link }
           - { name: email, label: Email }
           - { name: address, label: Address lines, widget: list }
