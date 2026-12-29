@@ -71,7 +71,7 @@ const years = Array.from({ length: 12 }, (_, i) => thisYear - i);
     } else if (age <= 120) {
       out.replaceChildren(
         el('p', 'Afterschool care or daycare', { class: 'match' }),
-        el('p', 'Our preschool classes go up to age 6. Daycare and afterschool care are open to children aged 3 to 10.'),
+        el('p', 'Our preschool classes go up to age 6. Daycare is open to children aged 1.5 to 10, and afterschool care to ages 3 to 10.'),
         links(['See afterschool care', '/programs/afterschool/', 'text-link'], ['See daycare', '/daycare-kaloor/', 'text-link']),
       );
     } else {

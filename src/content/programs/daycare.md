@@ -1,5 +1,5 @@
 ---
-ages: "3 to 10 years"
+ages: "1.5 to 10 years"
 order: 5
 title: "Daycare"
 date: 2025-04-17
@@ -9,7 +9,7 @@ excerpt: "A calm, loving daycare space where children feel at home — with stru
 	Staff Ratio: 1 to 10"
 image: /media/programs/daycare-2026.webp
 imageAlt: "Two children at the top of the grass slide, with swings and climbing frames behind them"
-seoDescription: "Daycare for ages 3 to 10 in Kaloor, Kochi. Full-day and half-day options with meals, naps, play and a calm daily routine."
+seoDescription: "Daycare for ages 1.5 to 10 in Kaloor, Kochi. Full-day and half-day options with meals, naps, play and a calm daily routine."
 ---
 Our Daycare program offers a home-like environment where children feel safe, loved, and free to be themselves. Whether your child stays for a few extra hours or spends the whole day, our space is designed to provide a smooth, nurturing rhythm between care and learning.
 
