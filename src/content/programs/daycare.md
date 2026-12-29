@@ -6,7 +6,7 @@ date: 2025-04-17
 excerpt: "A calm, loving daycare space where children feel at home — with structured routines, emotional support, and plenty of time for rest, play, and connection. Flexible daily and weekly packages available to suit your family’s schedule.
 
 	Enrollment: Full-day / Half-day options
-	Staff Ratio: 1 to 12"
+	Staff Ratio: 1 to 10"
 image: /media/programs/daycare-2026.webp
 imageAlt: "Two children at the top of the grass slide, with swings and climbing frames behind them"
 seoDescription: "Daycare for ages 3 to 10 in Kaloor, Kochi. Full-day and half-day options with meals, naps, play and a calm daily routine."

@@ -14,6 +14,7 @@ export function campusSchema(type: 'Preschool' | 'ChildCare', description: strin
     alternateName: site.name,
     url: 'https://thelittlegraduates.in/',
     image: 'https://thelittlegraduates.in/media/hero/campus.jpg',
+    foundingDate: '2024',
     telephone: '+919562440111',
     email: site.email,
     priceRange: '₹₹',

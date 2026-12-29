@@ -7,7 +7,7 @@ date: 2025-04-17
 excerpt: "Students begin structured learning in literacy, numeracy, and environment-based themes while developing independence, confidence, and leadership in a collaborative, mixed-age environment.
 
 	Enrollment: Mixed-age group
-	Staff Ratio: 1 to 12"
+	Staff Ratio: 1 to 10"
 image: /media/programs/lkg-2026.webp
 imageAlt: "A child with a pencil in hand, looking at number and dot cards laid out on a mat"
 seoDescription: "Montessori LKG in Kaloor, Kochi for ages 4 to 5. Reading, number work and life skills with hands-on materials in a mixed-age classroom."

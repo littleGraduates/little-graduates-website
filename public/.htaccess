@@ -10,7 +10,7 @@ DirectoryIndex index.html
   RewriteCond %{HTTP_HOST} ^(www|mail)\.thelittlegraduates\.in(:\d+)?$ [NC]
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
   RewriteCond %{ENV:REDIRECT_STATUS} ^$
-  RewriteCond %{REQUEST_URI} !^/(\.well-known|webmail|roundcube|cpanel|whm|autodiscover|autoconfig|cgi-sys|mail|api)(/|$) [NC]
+  RewriteCond %{REQUEST_URI} !^/(\.well-known|webmail|roundcube|cpanel|whm|autodiscover|autoconfig|cgi-sys|mail|api|404\.html)(/|$) [NC]
   RewriteRule ^ https://thelittlegraduates.in%{REQUEST_URI} [L,R=301,NE]
   # Force HTTPS
   RewriteCond %{HTTPS} !=on
