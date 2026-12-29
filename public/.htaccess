@@ -4,6 +4,14 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # One address: www and the mail server's web copy go to the main site in a single hop.
+  # Only page views move. Form posts, webmail, mail set-up and certificate checks are
+  # left alone, and email itself does not use these rules.
+  RewriteCond %{HTTP_HOST} ^(www|mail)\.thelittlegraduates\.in(:\d+)?$ [NC]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{REQUEST_URI} !^/(\.well-known|webmail|roundcube|cpanel|whm|autodiscover|autoconfig|cgi-sys|mail|api)(/|$) [NC]
+  RewriteRule ^ https://thelittlegraduates.in%{REQUEST_URI} [L,R=301,NE]
   # Force HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -21,6 +29,8 @@ DirectoryIndex index.html
 # Custom 404
 ErrorDocument 404 /404.html
 
+AddType image/avif .avif
+
 # Long cache for hashed assets
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -29,6 +39,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/jpeg "access plus 6 months"
   ExpiresByType image/png "access plus 6 months"
   ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/avif "access plus 6 months"
   ExpiresByType image/svg+xml "access plus 6 months"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType font/woff "access plus 1 year"
@@ -88,6 +99,7 @@ Redirect 301 "/about-us-classic/" "/about/"
 Redirect 301 "/contacts/" "/contact/"
 Redirect 301 "/contacts-classic/" "/contact/"
 Redirect 301 "/programs-classic/" "/programs/"
+RedirectMatch 301 ^/schedule-appointment/?$ /book-a-tour/
 Redirect 301 "/prices/" "/fees/"
 Redirect 301 "/fees-inquiry/" "/fees/"
 Redirect 301 "/fees-inquiry" "/fees/"

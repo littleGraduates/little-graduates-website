@@ -14,7 +14,7 @@ const { Content } = await render(item);
 const level = levels.find((l) => l.level === item.data.level);
 const path = `/programs/${item.id}/`;
 ---
-<Base title={`${item.data.title}, ages ${item.data.ages} | The Little Graduates, Kochi`} description={summary(item.data.excerpt) || item.data.title}>
+<Base title={`${item.data.title}, ages ${item.data.ages.replace(' years', '')} | The Little Graduates`} description={item.data.seoDescription || summary(item.data.excerpt) || item.data.title}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbs(['Programs', '/programs/'], [item.data.title, path]))} />
   <section class="page-band amber">
     <div class="container split">

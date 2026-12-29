@@ -7,4 +7,6 @@ export default defineConfig({
   output: 'static',
   integrations: [sitemap(), responsiveImages()],
   trailingSlash: 'ignore',
+  // About 5 KB compressed. Inline, so a phone can draw the page without a second trip to the server.
+  build: { inlineStylesheets: 'always' },
 });

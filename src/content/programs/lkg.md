@@ -10,6 +10,7 @@ excerpt: "Students begin structured learning in literacy, numeracy, and environm
 	Staff Ratio: 1 to 12"
 image: /media/programs/lkg-2026.webp
 imageAlt: "A child with a pencil in hand, looking at number and dot cards laid out on a mat"
+seoDescription: "Montessori LKG in Kaloor, Kochi for ages 4 to 5. Reading, number work and life skills with hands-on materials in a mixed-age classroom."
 ---
 Children in LKG are entering a phase of focused learning. They start to seek answers, build patterns, and apply logic. Our LKG program meets this developmental leap with a blend of structure, creativity, and freedom to explore.
 

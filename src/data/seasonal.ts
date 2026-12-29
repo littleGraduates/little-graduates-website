@@ -13,6 +13,6 @@ export const faqs = [
   ['How will I know about their day?', 'Our parent app shares learning updates, photos and activity plans, and lets you stay in touch with the teachers.'],
   ['Where can I find the fees?', 'Our fee guide explains programme fees. The Fees page asks for a parent name and phone number to open the guide. You can also ask our team about the programme you are considering.'],
   ['Is daycare available?', 'Yes, we offer daycare and afterschool care for children aged 3–10. Ask our team about timings and the right arrangement for your family.'],
-  ['Where is the preschool?', 'We are on Kattayil Road, Near Kaloor, Elamakara, Kochi, Kerala 682017. Book a free campus visit to see the classrooms and meet the team.'],
+  ['Where is the preschool?', 'We are on Kattayil Road, near Kaloor in Elamakara (also spelt Elamakkara), Kochi, Kerala 682017. Little Flower Church, Pottakuzhi is close by. Book a free campus visit to see the classrooms and meet the team.'],
 ];
 export const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };

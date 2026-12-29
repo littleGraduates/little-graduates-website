@@ -10,6 +10,7 @@ excerpt: "Students explore early literacy, numeracy, and environmental awareness
 	Staff Ratio: 1 to 12"
 image: /media/programs/nursery-2026.webp
 imageAlt: "A child choosing from a tray of coloured counting rods beside an open activity book"
+seoDescription: "Montessori nursery in Kaloor, Kochi for ages 3 to 4. Early reading and number skills through hands-on work, play and mixed-age classes."
 ---
 At this stage, children are eager to make sense of the world. Our Nursery program channels this natural curiosity into purposeful activity, supporting independence, confidence, and a growing love for learning.
 

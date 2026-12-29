@@ -28,6 +28,8 @@ import { saturdayHours, weekdayHours } from '../data/opening-hours';
         <p>{site.address.map((l) => <>{l}<br/></>)}Near Little Flower Church, Pottakuzhi<br/><a class="text-link" href={directionsUrl} target="_blank" rel="noopener">Get directions</a></p>
         <h2>Opening hours</h2>
         <p>{weekdayHours}<br/>{saturdayHours}<br/>Sunday closed</p>
+        <h2>Phone and WhatsApp</h2>
+        <p>Calls: <a class="text-link" href={site.phoneHref}>{site.phone}</a><br/>WhatsApp: <a class="text-link" href={site.whatsapp}>{site.whatsappPhone}</a></p>
         <h2>Email</h2>
         <p><a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></p>
       </aside>

@@ -9,6 +9,7 @@ excerpt: "A relaxed yet purposeful afterschool space for children to explore art
 	Staff Ratio: 1 to 12"
 image: /media/programs/afterschool-2026.webp
 imageAlt: "Children painting together at a long table while a teacher helps"
+seoDescription: "Afterschool care for ages 3 to 10 in Kaloor, Kochi. Art, stories, music, outdoor play, and homework support for Class 1 and 2."
 ---
 Learning doesn’t stop when the school day ends — it simply shifts gears. Our Afterschool Program is a space where children wind down, explore interests, and continue growing in a relaxed, supportive environment.
 

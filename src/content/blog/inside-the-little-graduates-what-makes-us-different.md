@@ -2,6 +2,7 @@
 title: "🐛 Inside The Little Graduates: What Makes Us Different 🦋"
 date: 2025-04-30
 categories: ["Uncategorized"]
+seoDescription: "What makes The Little Graduates different: a Montessori preschool in Kaloor, Kochi where children explore, ask questions and learn at their own pace."
 ---
 When you step into *The Little Graduates Early Learning Centre*, you feel it — the energy, the warmth, and a spark in every corner. We're not just a preschool. We're a launchpad for curiosity, creativity, and confidence.
 

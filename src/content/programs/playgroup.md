@@ -10,6 +10,7 @@ excerpt: "Children thrive in a mixed-age Montessori environment where learning h
 	Staff Ratio: 1 to 12"
 image: /media/programs/playgroup-2026.webp
 imageAlt: "A teacher helping a young child match red wooden shapes to their cards"
+seoDescription: "Montessori playgroup in Kaloor, Kochi for ages 1.5 to 3. Hands-on play, songs, stories and outdoor time, with one adult for every 12 children."
 ---
 Your little one is taking their first steps into a world of independence, exploration, and connection. Our Playgroup program is built to nurture curiosity, confidence, and a sense of routine, all through purposeful play and gentle guidance.
 

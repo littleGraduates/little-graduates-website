@@ -3,6 +3,7 @@ title: "5 Montessori Micro‑Habits to Unlock Your Child’s Potential"
 date: 2025-06-12
 categories: ["Uncategorized"]
 tags: ["2025 admissions open", "Best playschool", "Child independence", "child-led learning Kaloor", "early childhood education Kochi", "emotional security preschool", "Habits", "Little Graduates Early Learning Playschool", "Little Graduates Kaloor", "Montessori Kaloor", "montessori parenting tips", "Montessori playschool Kaloor", "Playschool near me", "safe preschool Kaloor"]
+seoDescription: "Five small Montessori habits you can start at home tonight, with no special equipment, from the teachers at The Little Graduates in Kaloor, Kochi."
 ---
 ## Let's do it Together!! :)
 
@@ -99,7 +100,7 @@ These micro‑habits mirror Montessori principles of independence, hands‑on le
 
 
 
-• **Book a tour:** [Schedule a visit to our Kaloor campus](https://thelittlegraduates.in/schedule-appointment/)
+• **Book a tour:** [Schedule a visit to our Kaloor campus](/book-a-tour/)
 
 
 

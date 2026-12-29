@@ -3,6 +3,7 @@ title: "Inside Sensory Week at Little Graduates – Where Learning Comes Alive!"
 date: 2025-06-19
 categories: ["Uncategorized"]
 tags: ["2025 admissions open", "Best playschool", "child-led learning Kaloor", "early childhood education Kochi", "emotional security preschool", "Little Graduates Kaloor", "Montessori Kaloor", "Montessori playschool Kaloor", "Playschool near me", "safe preschool Kaloor", "sensory"]
+seoDescription: "A look inside Sensory Week at The Little Graduates in Kaloor, Kochi, where children explored the world with their hands and senses."
 ---
 
 

@@ -2,6 +2,7 @@
 title: "🏫 What Does a Montessori Classroom Really Look Like?"
 date: 2025-05-08
 categories: ["Uncategorized"]
+seoDescription: "No rows of desks and no loud teacher at the front. What you will see inside a Montessori classroom at The Little Graduates in Kaloor, Kochi."
 ---
 If you’ve ever walked into a Montessori classroom for the first time, it might surprise you. There’s no loud teacher at the front, no rows of desks, no flashy posters. Instead, there’s a quiet hum of children moving with purpose, choosing their activities, working at their own pace.
 
